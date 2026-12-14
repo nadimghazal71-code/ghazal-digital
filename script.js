@@ -361,3 +361,15 @@ $("formsWrap").addEventListener("submit", async e => {
     submitBtn.textContent = label;
   }
 });
+
+// Only animate cards as they arrive. A blocked observer leaves everything visible.
+if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const arrivals = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      if (entry.boundingClientRect.top > 0) entry.target.classList.add("enter-view");
+      arrivals.unobserve(entry.target);
+    }
+  });
+  document.querySelectorAll(".path-card,.step,.why-card,.product-wrap,.about-wrap").forEach(el => arrivals.observe(el));
+}

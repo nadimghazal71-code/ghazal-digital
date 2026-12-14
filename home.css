@@ -437,3 +437,51 @@ body:has(.wizard[open]) { overflow: hidden; }
   *{transition:none!important}
   .btn:hover,.path-card:hover,.wizard-tile:hover{transform:none}
 }
+
+/* Motion only decorates already usable content. */
+@keyframes rise {
+  from { opacity: 0; translate: 0 14px }
+  to { opacity: 1; translate: 0 0 }
+}
+@keyframes draw-sales {
+  from { stroke-dashoffset: 1 }
+  to { stroke-dashoffset: 0 }
+}
+@keyframes chart-fill { from { opacity: 0 } }
+@keyframes settle {
+  from { opacity: 0; translate: 0 14px; scale: .96 }
+  to { opacity: 1; translate: 0 0; scale: 1 }
+}
+@keyframes drift { 50% { translate: 0 -5px } }
+@media (prefers-reduced-motion: no-preference) {
+  :root { --ease: cubic-bezier(.2,.75,.25,1) }
+  .hero-content > * { animation: rise .52s var(--ease) backwards }
+  .hero-content h1 { animation-delay: 45ms }
+  .hero-text { animation-delay: 90ms }
+  .hero-actions { animation-delay: 135ms }
+  .offer { animation-delay: 180ms }
+  .board { animation: settle .72s var(--ease) backwards }
+  .notification { animation: settle .55s var(--ease) .36s backwards, drift 3.8s ease-in-out .94s }
+  .paid { animation-delay: .56s, 1.14s }
+  .curve { stroke-dasharray: 1 1; animation: draw-sales .72s var(--ease) both }
+  #trend svg > path:nth-of-type(2), #trend circle { animation: chart-fill .46s ease .16s backwards }
+  .stats > div, .wizard-inner > :is(h2,.wizard-tiles,.wizard-chips,.wizard-form,.wizard-summary),
+  .wizard[open], .enquiry-form:not([hidden]) { animation: rise .27s var(--ease) backwards }
+  .wizard[open]::backdrop { animation: chart-fill .24s ease }
+  .nav-toggle span,.btn .icon,.path-card > .i-up,.path-icon { transition: transform .25s var(--ease), translate .25s var(--ease) }
+  .nav-links a { transition: color .2s ease }
+  .btn:active { transform: scale(.98) }
+  .enter-view { animation: rise .48s var(--ease) backwards }
+  .enter-view:nth-child(2) { animation-delay: 60ms }
+  .enter-view:nth-child(3) { animation-delay: 120ms }
+  .enter-view:nth-child(4) { animation-delay: 180ms }
+}
+@media (max-width:950px) and (prefers-reduced-motion:no-preference) {
+  .nav-links.open { animation: chart-fill .18s ease }
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .path-card:hover .path-icon { transform: rotate(-6deg) scale(1.05) }
+  .path-card:hover > .i-up, .talk:hover .i-up { translate: 2px -2px }
+  .btn-primary:hover .i-arrow { translate: 3px 0 }
+  [dir=rtl] .btn-primary:hover .i-arrow { translate: -3px 0 }
+}

@@ -66,7 +66,7 @@ function updateChart() {
     </defs>
     <path d="M10 16H370M10 54H370M10 92H370M10 130H370" stroke="#b1b6ff" stroke-opacity=".19" stroke-dasharray="4 4"/>
     <path d="${line} V134 H10Z" fill="url(#area)"/>
-    <path d="${line}" fill="none" stroke="url(#line)" stroke-linecap="round" stroke-width="3.5" class="curve"/>
+    <path d="${line}" fill="none" stroke="url(#line)" stroke-linecap="round" stroke-width="3.5" pathLength="1" class="curve"/>
     ${points.map(([x,y],i) => `<g><text x="${x}" y="151" text-anchor="middle">${labels[i]}</text>
       <circle cx="${x}" cy="${y}" r="10" fill="#c191ff" opacity=".22"/>
       <circle cx="${x}" cy="${y}" r="4.8" fill="#b37aff" stroke="white" stroke-width="2"/>
@@ -76,7 +76,7 @@ function updateChart() {
 }
 document.getElementById("period").addEventListener("click", e => {
   const button = e.target.closest("button");
-  if (!button) return;
+  if (!button || sampleIndex === Number(button.dataset.period)) return;
   sampleIndex = Number(button.dataset.period);
   updateChart();
 });
