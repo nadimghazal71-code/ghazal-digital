@@ -23,7 +23,7 @@ const BRAND = {
   whatsapp: "https://wa.me/9613998193",
   formEndpoint: "https://formsubmit.co/ajax/info@ghazaldigital.com",
   // Our own product, a separate app served by Cloudflare at ghazaldigital.com/talabiyye
-  talabiyye: "/talabiyye"
+  talabiyye: "https://ghazaldigital.com/talabiyye"
 };
 
 // Ad / link tag (?src=ig-reel-1, or utm_campaign / utm_source), remembered for 30 days.
@@ -50,23 +50,47 @@ const CONTENT = {
     htmlLang: "en",
     meta: {
       title: "Ghazal — Digital Solutions | Apps, websites & systems for your business",
-      description: "No paper, no Excel, no headache. Apps, websites and systems built around how your business works — and if something's broken or eating your time, we fix it and automate it."
+      description: "Custom websites, apps and business systems for shops and small businesses in Lebanon. See your first prototype for free."
     },
     nav: [["#services", "What we do"], ["#talabiyye", "Talabiyye"], ["#process", "How it works"], ["#contact", "Contact"]],
     langSwitch: { aria: "Change language" },
     call: { label: "Chat with us on WhatsApp", href: wa("Hi, I saw your website and I'd like to ask about something for my business."), style: "whatsapp" },
 
     hero: {
-      title: "No paper. No Excel. No headache.",
-      text: "We build apps, websites and systems around the way you work: your staff log everything on their phones, and you see it all in real time. And if something's broken or eating your time, we fix it and make it run itself.",
-      offer: "🎁 <b>We show you a first prototype for free</b>, then we talk about payment. You know the exact price before you commit to anything.",
-      callPrefix: "or",
-      facts: ["Works even without internet", "English · العربية", "Clear prices from day one"]
+      "title": "Software built for",
+      "accent": "your business.",
+      "text": "We build websites, apps and custom systems that help small businesses manage orders, track stock and automate daily work.",
+      "location": "Software studio in Lebanon",
+      "start": "Start a project",
+      "talk": "Let’s talk",
+      "about": "About",
+      "menu": "Menu",
+      "demo": {
+        "title": "Business overview",
+        "sample": "Demo",
+        "metric": "Total sales",
+        "range": "Sales period in days",
+        "sales": "Orders",
+        "people": "Customers",
+        "order": "New order",
+        "city": "Beirut",
+        "paid": "Payment received",
+        "now": "Just now",
+        "days": [
+          "Mon",
+          "Tue",
+          "Wed",
+          "Thu",
+          "Fri",
+          "Sat",
+          "Sun"
+        ]
+      },
+      "offer": "<b>We show you a first prototype for free</b>, then we talk about payment. You know the exact price before you commit to anything."
     },
 
     wizard: {
       open: "Help me choose",
-      openHint: "Not sure what you need? Answer 3 quick questions.",
       banner: "Not sure which form? Let us help you choose.",
       close: "Close",
       back: "← Back",
@@ -77,17 +101,17 @@ const CONTENT = {
       timing: { q: "When do you need it?", hint: "Not sure? Skip ahead." },
       contact: { q: "Almost done — where can we reach you?", summary: "Your request", name: "Your name", phone: "WhatsApp number", note: "Anything else? (optional)", send: "Send request", whatsapp: "Or send it on WhatsApp" },
       categories: [
-        { id: "website", icon: "🌐", title: "Website", text: "Be found online and get customers",
+        { id: "website", title: "Website", text: "Be found online and get customers",
           details: ["A page that presents my business", "Online shop / take orders", "Bookings & appointments", "Menu or product catalogue"] },
-        { id: "app", icon: "📱", title: "App", text: "For your staff or your customers",
+        { id: "app", title: "App", text: "For your staff or your customers",
           details: ["For my staff to log stock, orders or deliveries", "For my customers to order or book", "Loyalty points & offers", "Works without internet"] },
-        { id: "both", icon: "🔗", title: "Website + App", text: "Everything working together",
+        { id: "both", title: "Website + App", text: "Everything working together",
           details: ["Customers order online, staff handle it in the app", "Bookings online, managed from a phone", "Catalogue on the site, orders in the app", "Not sure yet — help me plan it"] },
-        { id: "system", icon: "⚙️", title: "Business system", text: "Stock, orders and staff in one place",
+        { id: "system", title: "Business system", text: "Stock, orders and staff in one place",
           details: ["Stock & inventory", "Orders & deliveries", "Customers & follow-ups", "Staff, shifts & tasks", "Dashboard & reports"] },
-        { id: "billing", icon: "🧾", title: "Billing & invoices", text: "Invoices, receipts and who owes what",
+        { id: "billing", title: "Billing & invoices", text: "Invoices, receipts and who owes what",
           details: ["Print-ready invoices & receipts", "Track who owes me money", "Monthly statement per client", "Export for the accountant"] },
-        { id: "fix", icon: "🛠️", title: "Fix or improve", text: "Something you have isn't working well",
+        { id: "fix", title: "Fix or improve", text: "Something you have isn't working well",
           details: ["My website is slow or broken", "My app has problems", "My Excel is out of control", "Automate work we repeat every day", "Connect programs that don't talk"] }
       ],
       timeline: ["As soon as possible", "Within 1–3 months", "No rush"],
@@ -100,42 +124,31 @@ const CONTENT = {
     },
 
     services: {
-      tag: "What we do",
-      heading: "Two ways to take work off your plate",
+      tag: "Services",
+      heading: "What we build",
       paths: [
         {
-          id: "fix",
-          icon: "🛠️",
-          title: "Fix, upgrade & automate",
-          lead: "You have a system, a website or an Excel sheet — but it's not working the way it should?",
-          points: [
-            "Website slow or broken? We fix it.",
-            "System outdated? We modernise it and add what's missing.",
-            "Same work every day — invoices, reports, data entry? We make it run itself.",
-            "Programs that don't talk to each other? We connect them."
-          ],
-          cta: "Tell us the problem →"
+          "id": "website",
+          "title": "Websites & stores",
+          "lead": "Give customers a place to browse your products, book a service or place an order from their phone."
         },
         {
-          id: "build",
-          icon: "🚀",
-          title: "New apps & websites",
-          lead: "Want something new, made for your shop or business?",
-          points: [
-            "An app for your staff to log stock, orders and customers on their phones",
-            "A website that brings you customers, in English and Arabic",
-            "Systems that keep working when the power or the internet cuts out",
-            "A dashboard to see your sales and stock in real time"
-          ],
-          cta: "Let's get started →"
+          "id": "system",
+          "title": "Business systems",
+          "lead": "Track orders, stock and payments in one place. Give your team a simpler way to log work on the go."
+        },
+        {
+          "id": "fix",
+          "title": "Fixes & automation",
+          "lead": "Fix a slow site, connect your tools or turn hours of copying data into an automatic report."
         }
       ]
     },
 
     product: {
       tag: "Our product",
-      heading: "Talabiyye: all your Instagram and WhatsApp orders in one place",
-      text: "Don't need a custom system? Start today with Talabiyye: one link in your bio, customers order on their own, and you see orders, stock, drivers and the cash they collect.",
+      heading: "Talabiyye keeps your orders in one place",
+      text: "Selling on Instagram or WhatsApp? Put a single order link in your bio. Customers place their own orders, and you can track stock, deliveries and cash collected by each driver.",
       points: ["Order link for your Instagram bio", "Stock updates by itself", "Drivers and cash in USD and LBP", "Ready-made WhatsApp messages"],
       cta: "See Talabiyye →"
     },
@@ -154,10 +167,10 @@ const CONTENT = {
       tag: "Why us",
       heading: "Built for how business works in Lebanon",
       items: [
-        { icon: "⚡", title: "Works without internet", text: "Power gone? Internet down? The system keeps going and syncs when the line is back." },
-        { icon: "💬", title: "On WhatsApp", text: "Orders, invoices and reports arrive on WhatsApp — where you and your customers already are." },
-        { icon: "💵", title: "Clear prices", text: "Everything in dollars and in writing from the start. Nothing hidden." },
-        { icon: "🤝", title: "One contact, start to finish", text: "You talk to the same person from the first chat to the last fix — not a call centre. And we answer." }
+        { title: "Works without internet", text: "Power gone? Internet down? The system keeps going and syncs when the line is back." },
+        { title: "On WhatsApp", text: "Orders, invoices and reports arrive on WhatsApp — where you and your customers already are." },
+        { title: "Clear prices", text: "Everything in dollars and in writing from the start. Nothing hidden." },
+        { title: "One contact, start to finish", text: "You talk to the same person from the first chat to the last fix — not a call centre. And we answer." }
       ]
     },
 
@@ -226,23 +239,47 @@ const CONTENT = {
     dir: "rtl",
     meta: {
       title: "Ghazal — Digital Solutions | تطبيقات ومواقع وأنظمة لعملك",
-      description: "بلا ورق، بلا Excel، وبلا وجع راس. نبني تطبيقات ومواقع وأنظمة على قياس عملك، وإذا كان عندك شيء معطّل أو يأخذ من وقتك، نصلحه ونجعله يعمل تلقائيًا."
+      description: "مواقع وتطبيقات وأنظمة لإدارة أعمالك في لبنان. نعرض عليك النموذج الأول مجانًا."
     },
     nav: [["#services", "خدماتنا"], ["#talabiyye", "Talabiyye"], ["#process", "كيف نعمل"], ["#contact", "تواصل معنا"]],
     langSwitch: { aria: "تغيير اللغة" },
     call: { label: "تواصل معنا على واتساب", href: wa("مرحبًا، رأيت موقعكم وأودّ أن أسأل عن شيء يخص عملي."), style: "whatsapp" },
 
     hero: {
-      title: "بلا ورق، بلا Excel، وبلا وجع راس.",
-      text: "نبني تطبيقات ومواقع وأنظمة على قياس طريقة عملك: فريقك يسجّل كل شيء من الهاتف، وأنت ترى كل شيء لحظة بلحظة. وإذا كان عندك شيء معطّل أو يأخذ من وقتك، نصلحه ونجعله يعمل تلقائيًا.",
-      offer: "🎁 <b>نُريك أول نموذج (prototype) مجانًا</b>، ثم نتحدث عن الدفع. تعرف السعر بالتمام قبل أن تلتزم بأي شيء.",
-      callPrefix: "أو",
-      facts: ["يعمل حتى بدون إنترنت", "English · العربية", "أسعار واضحة من البداية"]
+      "title": "برمجيات مصمّمة",
+      "accent": "خصيصًا لعملك.",
+      "text": "نبني مواقع وتطبيقات وأنظمة تساعد أصحاب المشاريع الصغيرة على إدارة الطلبات ومتابعة المخزون وأتمتة المهام اليومية.",
+      "location": "استوديو برمجيات في لبنان",
+      "start": "ابدأ مشروعك",
+      "talk": "تواصل معنا",
+      "about": "من نحن",
+      "menu": "القائمة",
+      "demo": {
+        "title": "نظرة عامة",
+        "sample": "تجريبي",
+        "metric": "إجمالي المبيعات",
+        "range": "فترة المبيعات بالأيام",
+        "sales": "الطلبات",
+        "people": "الزبائن",
+        "order": "طلب جديد",
+        "city": "بيروت",
+        "paid": "تم استلام الدفعة",
+        "now": "الآن",
+        "days": [
+          "إثن",
+          "ثلا",
+          "أرب",
+          "خمي",
+          "جمع",
+          "سبت",
+          "أحد"
+        ]
+      },
+      "offer": "<b>نُريك أول نموذج (prototype) مجانًا</b>، ثم نتحدث عن الدفع. تعرف السعر بالتمام قبل أن تلتزم بأي شيء."
     },
 
     wizard: {
       open: "ساعدني في الاختيار",
-      openHint: "لست متأكدًا مما تحتاج؟ أجب عن 3 أسئلة سريعة.",
       banner: "لست متأكدًا أي نموذج يناسبك؟ دعنا نساعدك.",
       close: "إغلاق",
       back: "→ رجوع",
@@ -253,17 +290,17 @@ const CONTENT = {
       timing: { q: "متى تحتاجه؟", hint: "لست متأكدًا؟ يمكنك التخطي." },
       contact: { q: "اقتربنا من النهاية، كيف نتواصل معك؟", summary: "طلبك", name: "اسمك", phone: "رقم الواتساب", note: "شيء آخر؟ (اختياري)", send: "أرسل الطلب", whatsapp: "أو أرسله على واتساب" },
       categories: [
-        { id: "website", icon: "🌐", title: "موقع إلكتروني", text: "لتكون موجودًا على الإنترنت وتجلب زبائن",
+        { id: "website", title: "موقع إلكتروني", text: "لتكون موجودًا على الإنترنت وتجلب زبائن",
           details: ["صفحة تعرّف بعملي", "متجر إلكتروني / استقبال طلبات", "حجوزات ومواعيد", "قائمة طعام أو كتالوج منتجات"] },
-        { id: "app", icon: "📱", title: "تطبيق", text: "لفريقك أو لزبائنك",
+        { id: "app", title: "تطبيق", text: "لفريقك أو لزبائنك",
           details: ["لفريقي ليسجّل المخزون أو الطلبات أو التوصيل", "لزبائني ليطلبوا أو يحجزوا", "نقاط وعروض للزبائن", "يعمل بدون إنترنت"] },
-        { id: "both", icon: "🔗", title: "موقع + تطبيق", text: "كل شيء يعمل معًا",
+        { id: "both", title: "موقع + تطبيق", text: "كل شيء يعمل معًا",
           details: ["الزبون يطلب أونلاين والفريق يتابع في التطبيق", "حجوزات أونلاين وإدارتها من الهاتف", "كتالوج على الموقع وطلبات في التطبيق", "لست متأكدًا بعد، ساعدني في التخطيط"] },
-        { id: "system", icon: "⚙️", title: "نظام لإدارة العمل", text: "المخزون والطلبات والفريق في مكان واحد",
+        { id: "system", title: "نظام لإدارة العمل", text: "المخزون والطلبات والفريق في مكان واحد",
           details: ["المخزون والجرد", "الطلبات والتوصيل", "الزبائن والمتابعة", "الفريق والدوامات والمهام", "لوحة تحكم وتقارير"] },
-        { id: "billing", icon: "🧾", title: "فواتير وحسابات", text: "فواتير وإيصالات ومن عليه مستحقات",
+        { id: "billing", title: "فواتير وحسابات", text: "فواتير وإيصالات ومن عليه مستحقات",
           details: ["فواتير وإيصالات جاهزة للطباعة", "متابعة من عليه مستحقات", "كشف حساب شهري لكل زبون", "تصدير للمحاسب"] },
-        { id: "fix", icon: "🛠️", title: "إصلاح أو تحسين", text: "شيء عندك لا يعمل كما يجب",
+        { id: "fix", title: "إصلاح أو تحسين", text: "شيء عندك لا يعمل كما يجب",
           details: ["موقعي بطيء أو معطّل", "تطبيقي فيه مشاكل", "ملف الـ Excel خرج عن السيطرة", "أتمتة عمل نكرّره كل يوم", "ربط برامج لا تتواصل مع بعضها"] }
       ],
       timeline: ["في أقرب وقت", "خلال 1–3 أشهر", "لا عجلة"],
@@ -277,33 +314,22 @@ const CONTENT = {
 
     services: {
       tag: "خدماتنا",
-      heading: "طريقتان لنخفّف عنك عبء العمل",
+      heading: "ماذا نبني لك؟",
       paths: [
         {
-          id: "fix",
-          icon: "🛠️",
-          title: "إصلاح وتطوير وأتمتة",
-          lead: "عندك نظام أو موقع أو ملف Excel، لكنه لا يعمل كما يجب؟",
-          points: [
-            "موقعك بطيء أو معطّل؟ نصلحه.",
-            "نظامك قديم؟ نحدّثه ونضيف ما ينقصه.",
-            "عمل يتكرر كل يوم، فواتير وتقارير وإدخال بيانات؟ نجعله يعمل تلقائيًا.",
-            "برامج لا تتواصل مع بعضها؟ نربطها ببعض."
-          ],
-          cta: "أخبرنا عن المشكلة ←"
+          "id": "website",
+          "title": "مواقع ومتاجر إلكترونية",
+          "lead": "اعرض منتجاتك واسمح لزبائنك بحجز موعد أو تقديم طلب من الهاتف."
         },
         {
-          id: "build",
-          icon: "🚀",
-          title: "تطبيقات ومواقع جديدة",
-          lead: "تريد شيئًا جديدًا، مصممًا لمحلك أو شركتك؟",
-          points: [
-            "تطبيق لفريقك ليسجّل المخزون والطلبات والزبائن من الهاتف",
-            "موقع يجلب لك الزبائن، بالعربية والإنجليزية",
-            "أنظمة تستمر في العمل حتى عند انقطاع الكهرباء أو الإنترنت",
-            "لوحة تحكم لترى مبيعاتك ومخزونك لحظة بلحظة"
-          ],
-          cta: "لنبدأ ←"
+          "id": "system",
+          "title": "أنظمة لإدارة العمل",
+          "lead": "تابع الطلبات والمخزون والمدفوعات في مكان واحد وسهّل على فريقك تسجيل العمل من الهاتف."
+        },
+        {
+          "id": "fix",
+          "title": "إصلاح وأتمتة",
+          "lead": "نسرّع موقعك ونربط برامجك ونحوّل إدخال البيانات المتكرّر إلى تقارير تلقائية."
         }
       ]
     },
@@ -330,10 +356,10 @@ const CONTENT = {
       tag: "لماذا نحن",
       heading: "مصمّم لطريقة العمل في لبنان",
       items: [
-        { icon: "⚡", title: "يعمل بدون إنترنت", text: "انقطعت الكهرباء؟ توقّف الإنترنت؟ النظام يستمر في العمل ويتزامن عند عودة الخط." },
-        { icon: "💬", title: "على واتساب", text: "الطلبات والفواتير والتقارير تصلك على واتساب، حيث أنت وزبائنك أصلًا." },
-        { icon: "💵", title: "أسعار واضحة", text: "كل شيء بالدولار ومكتوب من البداية. لا شيء مخفي." },
-        { icon: "🤝", title: "شخص واحد من البداية للنهاية", text: "تتحدث مع الشخص نفسه من أول محادثة إلى آخر تعديل، لا مع مركز اتصال. ونردّ عليك." }
+        { title: "يعمل بدون إنترنت", text: "انقطعت الكهرباء؟ توقّف الإنترنت؟ النظام يستمر في العمل ويتزامن عند عودة الخط." },
+        { title: "على واتساب", text: "الطلبات والفواتير والتقارير تصلك على واتساب، حيث أنت وزبائنك أصلًا." },
+        { title: "أسعار واضحة", text: "كل شيء بالدولار ومكتوب من البداية. لا شيء مخفي." },
+        { title: "شخص واحد من البداية للنهاية", text: "تتحدث مع الشخص نفسه من أول محادثة إلى آخر تعديل، لا مع مركز اتصال. ونردّ عليك." }
       ]
     },
 
@@ -401,25 +427,49 @@ const CONTENT = {
     htmlLang: "ar-Latn",
     meta: {
       title: "Ghazal — Digital Solutions | Apps, websites w systems la sheghlak",
-      description: "Bala wra2, bala Excel, w bala waja3 ras. Mna3mellak apps, websites w systems 3a2ad sheghlak — w iza 3endak shi 3atlan aw 3am yekhud wa2tak, mensal7u w menkhalli Automatic!."
+      description: "Websites, apps w systems 3a add sheghlak b Lebnen. Mnfarjik awwal prototype bbalesh."
     },
     nav: [["#services", "Shu mna3mel"], ["#talabiyye", "Talabiyye"], ["#process", "Kif mnshteghel"], ["#contact", "7kina"]],
     langSwitch: { aria: "Ghayyer el lugha" },
     call: { label: "7kina 3al WhatsApp", href: wa("Marhaba, shefet el website w badde es2al 3an shi la sheghle."), style: "whatsapp" },
 
     hero: {
-      title: "Bala wra2, bala Excel, w bala waja3 ras.",
-      text: "Mna3mellak apps, websites w systems 3a2ad sheghlak — w iza 3endak shi 3atlan aw 3am yekhud wa2tak, mensal7u w menkhalli Automatic!.",
-      offer: "🎁 <b>Mnfarjik awwal prototype bbalesh</b>, w ba3den men7ke bel masari. Bta3ref el se3er bel tamem abel ma teltizim b shi.",
-      callPrefix: "aw",
-      facts: ["Byeshteghel 7atta bala internet", "3arabe · English", "As3ar wad7a men el bidaye"]
+      "title": "Software 3a add",
+      "accent": "sheghlak.",
+      "text": "Mna3mel websites, apps w systems ta tlemm l talabet, tetba3 l stock w twaffer wa2et 3al sheghel l yawme.",
+      "location": "Software studio b Lebnen",
+      "start": "Yalla nballesh",
+      "talk": "7kina",
+      "about": "Meen ne7na",
+      "menu": "Menu",
+      "demo": {
+        "title": "El sheghel",
+        "sample": "Demo",
+        "metric": "Majmou3 l mabi3at",
+        "range": "3adad l iyem",
+        "sales": "Talabet",
+        "people": "Zabeyen",
+        "order": "Talab jdid",
+        "city": "Beirut",
+        "paid": "Weslet l daf3a",
+        "now": "Halla2",
+        "days": [
+          "Mon",
+          "Tue",
+          "Wed",
+          "Thu",
+          "Fri",
+          "Sat",
+          "Sun"
+        ]
+      },
+      "offer": "<b>Mnfarjik awwal prototype bbalesh</b>, w ba3den men7ke bel masari. Bta3ref el se3er bel tamem abel ma teltizim b shi."
     },
 
     // The guided picker ("Sa3edne ekhtar"): 4 short steps instead of a form.
     // Each category's `details` are the options shown in step 2.
     wizard: {
       open: "Se3edne ekhtar",
-      openHint: "Mish akid shu baddak? Jaweb 3a 3 as2ile w khalas.",
       banner: "Mish akid ayya form? Khalline sa3dak tekhtar.",
       close: "Sakker",
       back: "← Rje3",
@@ -430,17 +480,17 @@ const CONTENT = {
       timing: { q: "Emta baddak yeh?", hint: "Iza mish akid, fik tetrok w tkammel." },
       contact: { q: "Ra7 nkhallis — wen fina n7kik?", summary: "Talabak", name: "Esmak", phone: "Ra2m el WhatsApp", note: "Fi shi tene? (optional)", send: "B3at", whatsapp: "Aw b3at 3al WhatsApp" },
       categories: [
-        { id: "website", icon: "🌐", title: "Website", text: "Tkoun mawjoud online w tjib zbeyen",
+        { id: "website", title: "Website", text: "Tkoun mawjoud online w tjib zabeyen",
           details: ["Safha bta3rruf 3an sheghle", "Online shop / talabiyet", "7ajez w mawa3id", "Menu aw catalogue lal products"] },
-        { id: "app", icon: "📱", title: "App", text: "Lal staff aw lal zbeyen",
-          details: ["Lal staff ysajjlo stock, talabiyet aw tesleem", "Lal zbeyen yotlobo aw ye7jzo", "Points w offers lal zbeyen", "Byeshteghel bala internet"] },
-        { id: "both", icon: "🔗", title: "Website + App", text: "Kel shi byeshteghel ma3 ba3do",
+        { id: "app", title: "App", text: "Lal staff aw lal zabeyen",
+          details: ["Lal staff ysajjlo stock, talabiyet aw tesleem", "Lal zabeyen yotlobo aw ye7jzo", "Points w offers lal zabeyen", "Byeshteghel bala internet"] },
+        { id: "both", title: "Website + App", text: "Kel shi byeshteghel ma3 ba3do",
           details: ["El zbun byotlob online w el staff bit2abba3 bel app", "7ajez online, w el idara men el telephone", "Catalogue 3al website w talabiyet bel app", "Ma ba3ref ba3d — sa3edne khattet"] },
-        { id: "system", icon: "⚙️", title: "System lal sheghl", text: "Stock, talabiyet w staff b mahall wa7ad",
+        { id: "system", title: "System lal sheghl", text: "Stock, talabiyet w staff b mahall wa7ad",
           details: ["Stock w inventory", "Talabiyet w tesleem", "Zbeyen w follow-up", "Staff, shifts w mahamm", "Dashboard w ta2arir"] },
-        { id: "billing", icon: "🧾", title: "Fawater w 7sebet", text: "Fawater, wusulat w meen 3leh masari",
+        { id: "billing", title: "Fawater w 7sebet", text: "Fawater, wusulat w meen 3leh masari",
           details: ["Fawater w wusulat jehze lal tab3a", "Shouf meen 3leh masari", "Kashf 7sab shahri la kel zbun", "Export lal mo7aseb"] },
-        { id: "fix", icon: "🛠️", title: "Tasli7 aw ta7sin", text: "Shi 3endak mish 3am yemshi mni7",
+        { id: "fix", title: "Tasli7 aw ta7sin", text: "Shi 3endak mish 3am yemshi mni7",
           details: ["El website bati2 aw 3atlan", "El app fiya mashekel", "El Excel tafaj", "Automation la sheghl byetkarrar kel yom", "Wassel programs ma 3am ye7ko ba3don"] }
       ],
       timeline: ["Bi2a2rab wa2et", "Khilel 1–3 ishhor", "Ma fi 3ajle"],
@@ -453,35 +503,23 @@ const CONTENT = {
     },
 
     services: {
-      tag: "Shu mna3mel",
-      heading: "El baddak eyye",
+      tag: "Services",
+      heading: "Shu mna3mel",
       paths: [
         {
-          id: "fix",
-          icon: "🛠️",
-          title: "Mnsalle7, mntawwer w mna3mel automation",
-          lead: "3endak system, website aw Excel, bas mish 3am yemshi metl ma lezem?",
-          points: [
-            "Website bati2 aw 3atlan? Mnsalle7o.",
-            "System 2adim? Mnjaddo w mnzidlo li na2so.",
-            "Sheghl byetkarrar kel yom — fawater, ta2arir, data entry? Mnkhalli yemshi la7alo.",
-            "Programs ma 3am ye7ko ba3don? Mnwasselon ma3 ba3d."
-          ],
-          cta: "Khabberna shu el meshkle →"
+          "id": "website",
+          "title": "Websites w stores",
+          "lead": "Khalli l zabeyen yshoufo l products, ye7jzo maw3ad aw yotolbo men l telephone."
         },
         {
-          id: "build",
-          icon: "🚀",
-          title: "Apps w websites jdid",
-          lead: "Baddak shi jdid, ma3moul 3a2ad ma7allak?",
-          points: [
-            "App lal staff ysajjlo el stock, el talabiyet w el zbeyen 3al telephone",
-            "Website bijiblak zbeyen, bel 3arabe w bel English",
-            "Systems lal ma7al byeshteghlo 7atta lamma tun2ute3 el kahraba aw el internet",
-            "Dashboard la tshouf el mabi3at w el stock 3a wa2ton",
-            "w Aktar!"
-          ],
-          cta: "Yalla nballesh →"
+          "id": "system",
+          "title": "Systems lal sheghl",
+          "lead": "L talabet, l stock w l daf3at b mahal wa7ad. W l staff bysajjlo kel shi 3al telephone."
+        },
+        {
+          "id": "fix",
+          "title": "Tasli7 w automation",
+          "lead": "Mnsarre3 l website, mnorbot l programs, w mnkhalli l reports yet7addaro la7alon."
         }
       ]
     },
@@ -490,7 +528,7 @@ const CONTENT = {
     product: {
       tag: "Product men 3enna",
       heading: "Talabiyye: kel talabiyetak men Instagram w WhatsApp b mahall wa7ad",
-      text: "Ma baddak system 3a2ad? Ballesh el yom b Talabiyye: link wa7ad bel bio, el zbun byotlob la7alo, w enta btshouf el talabiyet, el stock, el drivers w masari el cash.",
+      text: "Baddak system jehiz? Ballesh el yom b Talabiyye: link wa7ad bel bio, el zbun byotlob la7alo, w enta btshouf el talabiyet, el stock, el drivers w masari el cash.",
       points: ["Link lal talabiyet bel Instagram bio", "El stock byenzal la7alo", "Drivers w cash bel dollar w bel lira", "Messages jehze 3al WhatsApp"],
       cta: "Shouf Talabiyye →"
     },
@@ -499,20 +537,20 @@ const CONTENT = {
       tag: "Kif mnshteghel",
       heading: "Men awwal meeting la system shaghal",
       steps: [
-        { n: "1", title: "meeting majjene", text: "Nos se3a 3al WhatsApp aw video call. Btfarjina kif 3am teshteghel hala2, w mn2ellak b sara7a iza el software huwwe el 7al aw la2." },
+        { n: "1", title: "7ake bbalesh", text: "Nos se3a 3al WhatsApp aw video call. Btfarjina kif 3am teshteghel hala2, w mn2ellak b sara7a iza el software huwwe el 7al aw la2." },
         { n: "2", title: "Prototype bbalesh", text: "Mna3mellak awwal naskha (prototype) w mnfarjik yeha 3al telephone. Ma btedfa3 shi la hon." },
-        { n: "3", title: "Ba3den men7ke bel masari", text: "Iza 3ajabak, mna3tik kel shi maktoub: shu ba3d fi, ade byekhod wa2et w ade bikallef. Ba3den mnkammel, mn3allem el staff w mnb2a 7addak. Iza ma 3ajabak, ma btedfa3 shi." }
+        { n: "3", title: "Ba3den men7ke bel masari", text: "Iza 3ajabak, mn2ellak shu ba3d fi, adde byekhod wa2et w adde bikallef. Ba3den mnkammel, mn3allem el staff w mnb2a 7addak. Iza ma 3ajabak, ma btedfa3 shi." }
       ]
     },
 
     why: {
       tag: "Lesh ne7na",
-      heading: "Kelfe madruse, sheghel sari3, support men ba3d l sheghel",
+      heading: "3a add sheghlak b Lebnen",
       items: [
-        { icon: "⚡", title: "Byeshteghel bala internet", text: "Ra7et el kahraba? 2ata3 el internet? El system bikammel, w bi3mel sync lamma yerja3 el khatt." },
-        { icon: "💬", title: "3al WhatsApp", text: "El talabiyet, el fawater w el ta2arir bewsalo 3al WhatsApp — matra7 ma enta w zbeynak 3ayshin aslan." },
-        { icon: "💵", title: "As3ar wad7a", text: "Kel shi bel dollar w maktoub men el awwal. Ma fi shi mkhabba." },
-        { icon: "🤝", title: "Nafs el shakhs men el awwal lal ekher", text: "Btehke ma3 nafs el shakhs men awwal 7ake la ekher tasli7 — mish ma3 call center. W mnjewbak." }
+        { title: "Byeshteghel bala internet", text: "Ra7et el kahraba? 2ata3 el internet? El system bikammel, w bi3mel sync lamma yerja3 el khatt." },
+        { title: "3al WhatsApp", text: "El talabiyet, el fawater w el ta2arir bewsalo 3al WhatsApp — matra7 ma enta w zabeynak 3ayshin aslan." },
+        { title: "As3ar wad7a", text: "Bta3ref l se3er bel dollar abel ma teltizim b shi." },
+        { title: "Nafs el shakhs men el awwal lal ekher", text: "Btehke ma3 nafs el shakhs men awwal 7ake la ekher tasli7 — mish ma3 call center. W mnjewbak." }
       ]
     },
 
@@ -560,7 +598,7 @@ const CONTENT = {
             { name: "email", label: "Email (optional)", type: "email", half: true, autocomplete: "email" },
             { name: "business", label: "Esm el ma7al aw el sharike (optional)", type: "text", half: true, autocomplete: "organization" },
             { name: "project", label: "Shu baddak?", type: "select", required: true,
-              options: ["Website jdid", "Tatwir el website li 3ande", "App jdid lal staff aw lal zbeyen", "Tatwir el app li 3ande", "System dakhile aw dashboard", "Ma ba3ref ba3d"] },
+              options: ["Website jdid", "Tatwir el website li 3ande", "App jdid lal staff aw lal zabeyen", "Tatwir el app li 3ande", "System dakhile aw dashboard", "Ma ba3ref ba3d"] },
             { name: "timeline", label: "Emta baddak yeh?", type: "select",
               options: ["Bi2a2rab wa2et", "Khilel 1–3 ishhor", "Ba3d shway", "Ma fi 3ajle"] },
             { name: "message", label: "Khabberna 3an sheghlak w shu baddak ya3mel", type: "textarea", required: true }

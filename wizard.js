@@ -22,6 +22,7 @@
   const STEPS = ["category", "details", "timing", "contact"];
   const fresh = () => ({ step: 0, category: null, details: new Set(), timeline: null, name: "", phone: "", note: "", done: false });
   let s = fresh();
+  let sending = false;
 
   const w = () => t().wizard;
   const cat = () => w().categories.find(c => c.id === s.category);
@@ -47,7 +48,7 @@
 
   function tile(k) {
     return `<button type="button" class="wizard-tile" data-cat="${k.id}" aria-pressed="${s.category === k.id}">
-      <span class="wizard-tile-icon" aria-hidden="true">${k.icon}</span>
+      <span class="wizard-tile-icon" aria-hidden="true">${icon(k.id)}</span>
       <strong>${k.title}</strong>
       <span class="wizard-tile-text">${k.text}</span>
     </button>`;
@@ -70,7 +71,7 @@
         return `
           <div class="wizard-summary">
             <p class="wizard-summary-title">${c.contact.summary}</p>
-            <p><strong>${k.icon} ${esc(k.title)}</strong></p>
+            <p><strong>${icon(k.id)} ${esc(k.title)}</strong></p>
             <p>${[...s.details].sort().map(i => esc(k.details[i])).join(" · ")}</p>
             ${s.timeline !== null ? `<p>${c.wa.timeline}: <strong>${esc(c.timeline[s.timeline])}</strong></p>` : ""}
           </div>
@@ -108,6 +109,7 @@
       return;
     }
 
+    inner.scrollTop = 0;
     const stepName = STEPS[s.step];
     const q = c[stepName];
     const canNext = stepName === "details" ? s.details.size > 0 : true;
@@ -130,9 +132,18 @@
     $("wizardTitle").focus();
   }
 
-  function open() {
+  function open(category) {
     if (dlg.open) return;
+    if (sending) {
+      dlg.showModal();
+      return;
+    }
     if (s.done) s = fresh();
+    if (!sending && category && w().categories.some(k => k.id === category)) {
+      if (s.category !== category) s.details.clear();
+      s.category = category;
+      s.step = 1;
+    }
     render();
     dlg.showModal();
     $("wizardTitle").focus();
@@ -149,7 +160,7 @@
     const opener = e.target.closest('[data-wizard], a[href="#guide"]');
     if (!opener) return;
     e.preventDefault();
-    open();
+    open(opener.dataset.wizard);
   });
   if (location.hash === "#guide") open();
 
@@ -162,6 +173,7 @@
     if (!el || el.type === "submit") return;
 
     if (el.hasAttribute("data-close")) return close();
+    if (sending) return;
     if (el.hasAttribute("data-back")) { s.step--; return render(); }
     if (el.hasAttribute("data-next")) { s.step++; return render(); }
 
@@ -197,6 +209,7 @@
 
   inner.addEventListener("submit", async e => {
     e.preventDefault();
+    if (sending) return;
     const form = e.target;
     const c = w();
     const note = $("wzNoteOut");
@@ -228,6 +241,7 @@
 
     const btn = $("wzSend");
     const label = btn.textContent;
+    sending = true;
     btn.disabled = true;
     btn.textContent = c.sending;
     note.textContent = "";
@@ -239,7 +253,8 @@
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify(data)
       });
-      if (!response.ok) throw new Error(`Relay responded ${response.status}`);
+      const result = await response.json();
+      if (!response.ok || String(result.success) !== "true") throw new Error("Enquiry not accepted");
       s.done = true;
       render();
     } catch (error) {
@@ -247,6 +262,8 @@
       note.className = "form-note is-error";
       btn.disabled = false;
       btn.textContent = label;
+    } finally {
+      sending = false;
     }
   });
 })();

@@ -4,7 +4,7 @@
   runs on load and again whenever the language is switched.
 
   Also wires up the mobile nav, the two enquiry forms (tabbed, with #fix and
-  #build links that open the right one), and the scroll-reveal animation.
+  #build links that open the right one), and the interactive dashboard.
 */
 
 const LANG_KEY = "lang";
@@ -13,10 +13,10 @@ const LANG_KEY = "lang";
 // choice, else the first language in content.js (English).
 function initialLang() {
   const fromUrl = new URLSearchParams(location.search).get("lang");
-  if (CONTENT[fromUrl]) return fromUrl;
+  if (Object.hasOwn(CONTENT, fromUrl)) return fromUrl;
   try {
     const stored = localStorage.getItem(LANG_KEY);
-    if (CONTENT[stored]) return stored;
+    if (Object.hasOwn(CONTENT, stored)) return stored;
   } catch (e) {}
   return Object.keys(CONTENT)[0];
 }
@@ -28,7 +28,11 @@ const FORM_IDS = Object.keys(Object.values(CONTENT)[0].contact.forms);
 let activeForm = FORM_IDS[0];
 
 function setLang(next) {
+  if (lang === next) return;
   lang = next;
+  const url = new URL(location.href);
+  url.searchParams.set("lang", lang);
+  if (location.protocol !== "file:") history.replaceState(null, "", url);
   try { localStorage.setItem(LANG_KEY, next); } catch (e) {}
   renderAll();
 }
@@ -50,49 +54,55 @@ function renderMeta() {
 
   // "lb" is our own key for Arabizi; htmlLang is the real language tag (ar-Latn)
   document.documentElement.lang = t().htmlLang;
-  // Arabic reads right-to-left; the layout mirrors through [dir="rtl"] in style.css
+  // Arabic reads right-to-left; the layout mirrors through [dir="rtl"] in home.css
   document.documentElement.dir = t().dir || "ltr";
   const btn = $("langToggle");
-  btn.innerHTML = Object.keys(CONTENT)
-    .map(code => `<span class="lang-option${code === lang ? " is-active" : ""}" data-lang="${code}" lang="${CONTENT[code].htmlLang}">${CONTENT[code].langLabel}</span>`)
-    .join("");
+  btn.value = lang;
+  $("languageCode").textContent = t().langLabel;
   btn.setAttribute("aria-label", t().langSwitch.aria);
 }
 
+function setMenu(open) {
+  $("navLinks").classList.toggle("open", open);
+  $("navToggle").setAttribute("aria-expanded", open);
+  if (open) $("navLinks").querySelector("a").focus();
+}
+
 function renderNav() {
-  $("navLinks").innerHTML = t().nav.map(([href, label]) => `<a href="${href}">${label}</a>`).join("");
-  document.querySelectorAll(".nav-links a").forEach(link => {
-    link.addEventListener("click", () => $("navLinks").classList.remove("open"));
-  });
+  const h = t().hero;
+  $("navLinks").innerHTML = [...t().nav.slice(0,-1), ["#about", h.about], t().nav.at(-1)]
+    .map(([href,label]) => `<a href="${href}">${label}</a>`).join("");
+  $("navToggle").setAttribute("aria-label", h.menu);
+  $("talk").innerHTML = h.talk + icon("up");
+  setMenu(false);
 }
 
 function renderHero() {
   const h = t().hero;
-  $("heroTitle").textContent = h.title;
+  $("locationTag").textContent = h.location;
+  $("heroTitle").innerHTML = h.title + " <span>" + h.accent + "</span>";
   $("heroText").textContent = h.text;
-  $("heroOffer").innerHTML = h.offer;
-  $("heroWizardBtn").textContent = t().wizard.open;
-  $("heroWizardHint").textContent = t().wizard.openHint;
-  $("heroCallPrefix").textContent = h.callPrefix;
+  $("heroOffer").innerHTML = icon("gift") + "<span>" + h.offer + "</span>";
+  $("heroWizardBtn").hidden = false;
+  $("heroWizardBtn").innerHTML = h.start + icon("arrow");
   setCallButton($("heroCallBtn"));
-  $("heroFacts").innerHTML = h.facts.map(f => `<li>${f}</li>`).join("");
+  $("heroCallBtn").innerHTML = icon("whatsapp") + "WhatsApp";
+  $("heroCallBtn").setAttribute("aria-label", t().call.label);
+  renderDashboard();
 }
 
 function renderServices() {
   const c = t().services;
   $("servicesTag").textContent = c.tag;
   $("servicesHeading").textContent = c.heading;
-  $("servicesGrid").innerHTML = c.paths.map((p, i) => `
-    <div class="path-card path-card--${p.id}">
-      <div class="path-icon">${p.icon}</div>
-      <h3>${p.title}</h3>
-      <p class="path-lead">${p.lead}</p>
-      <ul class="path-points">${p.points.map(pt => `<li>${pt}</li>`).join("")}</ul>
-      <a class="btn ${i === 0 ? "btn-primary" : "btn-outline"} path-cta" href="#${p.id}">${p.cta}</a>
-    </div>
+  $("servicesGrid").innerHTML = c.paths.map(p => `
+    <button class="path-card" type="button" data-wizard="${p.id}" aria-haspopup="dialog">
+      <span class="path-icon">${icon(p.id)}</span>${icon("up")}
+      <strong>${p.title}</strong>
+      <span class="path-lead">${p.lead}</span>
+    </button>
   `).join("");
 }
-
 
 function renderProcess() {
   const c = t().process;
@@ -111,9 +121,9 @@ function renderWhy() {
   const c = t().why;
   $("whyTag").textContent = c.tag;
   $("whyHeading").textContent = c.heading;
-  $("whyGrid").innerHTML = c.items.map(w => `
+  $("whyGrid").innerHTML = c.items.map((w,i) => `
     <div class="why-card">
-      <div class="why-icon">${w.icon}</div>
+      <div class="why-icon">${icon(["fix","whatsapp","money","people"][i])}</div>
       <h3>${w.title}</h3>
       <p>${w.text}</p>
     </div>
@@ -141,19 +151,18 @@ function renderAbout() {
 function fieldHtml(formId, f) {
   const id = `${formId}-${f.name}`;
   const req = f.required ? " required" : "";
-  const label = `<label class="sr-only" for="${id}">${f.label}</label>`;
+  const label = `<label class="field-label" for="${id}">${f.label}</label>`;
   let control;
   if (f.type === "select") {
-    // The empty first option doubles as the visible label, and keeps a
-    // required select invalid until a real choice is made.
+    // Keep required selects invalid until a real choice is made.
     control = `<select id="${id}" name="${f.name}"${req}>
-      <option value="" disabled selected hidden>${f.label}</option>
+      <option value=""${f.required ? " disabled" : ""} selected>—</option>
       ${f.options.map(o => `<option>${o}</option>`).join("")}
     </select>`;
   } else if (f.type === "textarea") {
-    control = `<textarea id="${id}" name="${f.name}" rows="5" placeholder="${f.label}"${req}></textarea>`;
+    control = `<textarea id="${id}" name="${f.name}" rows="5"${req}></textarea>`;
   } else {
-    control = `<input id="${id}" name="${f.name}" type="${f.type}" placeholder="${f.label}"${f.autocomplete ? ` autocomplete="${f.autocomplete}"` : ""}${req}>`;
+    control = `<input id="${id}" name="${f.name}" type="${f.type}"${f.autocomplete ? ` autocomplete="${f.autocomplete}"` : ""}${req}>`;
   }
   return `<div class="field${f.half ? " field--half" : ""}">${label}${control}</div>`;
 }
@@ -228,7 +237,10 @@ function selectForm(id, focusTab) {
     tab.classList.toggle("is-active", on);
     $("form-" + fid).hidden = !on;
   });
-  if (focusTab) $("tab-" + id).focus();
+  if (focusTab) {
+    $("tab-" + id).focus();
+    history.replaceState(null, "", "#" + id);
+  }
 }
 
 function renderFooter() {
@@ -250,25 +262,31 @@ function renderAll() {
   renderFooter();
 }
 
-$("navToggle").addEventListener("click", () => $("navLinks").classList.toggle("open"));
-// Tap a language to pick it; tapping the active one (or the gaps) moves to the next
-$("langToggle").addEventListener("click", e => {
-  const codes = Object.keys(CONTENT);
-  const picked = e.target.closest("[data-lang]");
-  const code = picked && picked.dataset.lang;
-  setLang(code && code !== lang ? code : codes[(codes.indexOf(lang) + 1) % codes.length]);
+$("navToggle").addEventListener("click", () => setMenu(!$("navLinks").classList.contains("open")));
+document.addEventListener("click", e => {
+  if (!e.target.closest("#navToggle")) setMenu(false);
 });
+document.addEventListener("focusin", e => {
+  if (!e.target.closest("#navLinks, #navToggle")) setMenu(false);
+});
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape" && $("navLinks").classList.contains("open")) {
+    setMenu(false);
+    $("navToggle").focus();
+  }
+});
+$("langToggle").addEventListener("change", e => setLang(e.target.value));
 
 renderAll();
 
 // Tabs: click to switch, arrow keys to move between them (standard tab pattern)
 $("formTabs").addEventListener("click", e => {
   const tab = e.target.closest("[data-form]");
-  if (tab) selectForm(tab.dataset.form);
+  if (tab) selectForm(tab.dataset.form, true);
 });
 $("formTabs").addEventListener("keydown", e => {
   if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
-  const step = e.key === "ArrowRight" ? 1 : -1;
+  const step = (e.key === "ArrowRight" ? 1 : -1) * (t().dir === "rtl" ? -1 : 1);
   const next = FORM_IDS[(FORM_IDS.indexOf(activeForm) + step + FORM_IDS.length) % FORM_IDS.length];
   selectForm(next, true);
 });
@@ -280,6 +298,7 @@ function openFormFromHash(hash) {
   const id = hash.replace("#", "");
   if (!FORM_IDS.includes(id)) return false;
   selectForm(id);
+  $("contact").focus({preventScroll:true});
   $("contact").scrollIntoView();
   return true;
 }
@@ -291,6 +310,7 @@ document.addEventListener("click", e => {
   }
 });
 if (location.hash) openFormFromHash(location.hash);
+window.addEventListener("hashchange", () => openFormFromHash(location.hash));
 
 /*
   Enquiry forms. The site is static, so a message is handed to a relay service
@@ -309,11 +329,13 @@ $("formsWrap").addEventListener("submit", async e => {
   // Bots fill in every field they find; a real visitor never sees this one.
   if (form.querySelector('[name="_honey"]').value) return;
 
+  if (submitBtn.disabled) return;
   const data = { form: f.tab, region: PAGE.region, source: PAGE.source || "direct", language: lang };
   new FormData(form).forEach((value, key) => { if (key !== "_honey") data[key] = value; });
   Object.assign(data, { _subject: f.subject, _template: "table", _captcha: "false" });
 
   const label = submitBtn.textContent;
+  $("langToggle").disabled = true;
   submitBtn.disabled = true;
   submitBtn.textContent = c.sending;
   note.textContent = "";
@@ -325,7 +347,8 @@ $("formsWrap").addEventListener("submit", async e => {
       headers: { "Content-Type": "application/json", Accept: "application/json" },
       body: JSON.stringify(data)
     });
-    if (!response.ok) throw new Error(`Relay responded ${response.status}`);
+    const result = await response.json();
+    if (!response.ok || String(result.success) !== "true") throw new Error("Enquiry not accepted");
     note.textContent = c.success;
     note.classList.add("is-success");
     form.reset();
@@ -334,26 +357,7 @@ $("formsWrap").addEventListener("submit", async e => {
     note.classList.add("is-error");
   } finally {
     submitBtn.disabled = false;
+    $("langToggle").disabled = !!document.querySelector(".enquiry-form button:disabled");
     submitBtn.textContent = label;
   }
 });
-
-// Fade + slide each section into view the first time it scrolls onscreen.
-// Skipped entirely for visitors who ask their system to reduce motion.
-if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  const observer = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("in-view");
-        observer.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.15 });
-
-  document.querySelectorAll(".section").forEach(sec => {
-    sec.style.opacity = 0;
-    sec.style.transform = "translateY(24px)";
-    sec.style.transition = "opacity 0.7s ease, transform 0.7s ease";
-    observer.observe(sec);
-  });
-}

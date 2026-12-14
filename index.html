@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>Ghazal — Digital Solutions | Apps, websites &amp; systems for your business</title>
-<meta name="description" content="No paper, no Excel, no headache. Apps, websites and systems built around how your business works — and if something is broken or eating your time, we fix it and automate it.">
+<meta name="description" content="Custom websites, apps and business systems for shops and small businesses in Lebanon. See your first prototype for free.">
 <link rel="canonical" href="https://ghazaldigital.com/">
 <meta name="theme-color" content="#0f1020">
 
@@ -16,7 +16,7 @@
 <meta property="og:site_name" content="Ghazal — Digital Solutions">
 <meta property="og:url" content="https://ghazaldigital.com/">
 <meta property="og:title" content="Ghazal — Digital Solutions">
-<meta property="og:description" content="No paper, no Excel, no headache. Apps, websites &amp; systems for your business in Lebanon.">
+<meta property="og:description" content="Custom websites, apps and business systems for shops and small businesses in Lebanon. See your first prototype for free.">
 <meta property="og:image" content="https://ghazaldigital.com/assets/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -60,21 +60,27 @@
 <link rel="stylesheet" href="assets/fonts/poppins.css">
 <!-- The ?v= token is a cache buster: GitHub Pages serves files with a 10-minute
      cache, so bump it on every page whenever a shared file changes. -->
-<link rel="stylesheet" href="style.css?v=20261125b">
+<link rel="stylesheet" href="home.css?v=20261214a">
 </head>
 <body>
 
-<div class="blob blob-1"></div>
-<div class="blob blob-2"></div>
-<div class="blob blob-3"></div>
-
 <header class="navbar">
   <div class="nav-inner">
-    <a href="#top" class="logo"><img class="logo-mark" src="assets/logo-mark.svg" alt="" width="21" height="35"><span class="logo-text"><span class="logo-ghazal">Ghazal</span> <span class="logo-digital">Digital</span> <small>Solutions</small></span></a>
+    <a href="#top" class="logo" dir="ltr"><img src="assets/logo-mark.svg" alt="" width="26" height="44"><span>Ghazal <b>Digital</b></span></a>
     <nav class="nav-links" id="navLinks"></nav>
     <div class="nav-actions">
-      <button type="button" class="lang-toggle" id="langToggle"><span class="lang-option is-active">EN</span><span class="lang-option">عربي</span><span class="lang-option">3arabe</span></button>
-      <button class="nav-toggle" id="navToggle" aria-label="Menu">☰</button>
+      <label class="language">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
+        <span id="languageCode">EN</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        <select id="langToggle" aria-label="Change language" dir="ltr">
+          <option value="en" lang="en">English</option>
+          <option value="ar" lang="ar">العربية</option>
+          <option value="lb" lang="ar-Latn">3arabe</option>
+        </select>
+      </label>
+      <a href="#contact" class="btn talk" id="talk">Let's talk ↗</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span></button>
     </div>
   </div>
 </header>
@@ -82,17 +88,35 @@
 <main>
 
   <section id="top" class="hero">
-    <div class="hero-content">
-      <h1 id="heroTitle"></h1>
-      <p class="hero-text" id="heroText"></p>
-      <p class="hero-offer" id="heroOffer"></p>
-      <div class="hero-actions">
-        <button type="button" class="btn btn-primary" id="heroWizardBtn" data-wizard></button>
-        <span class="hero-or" id="heroCallPrefix"></span>
-        <a class="btn" id="heroCallBtn" href="#contact"></a>
+    <div class="hero-inner">
+      <div class="hero-content">
+        <p class="tag" id="locationTag">Software studio in Lebanon</p>
+        <h1 id="heroTitle">Software built for <span>your business.</span></h1>
+        <p class="hero-text" id="heroText">We build websites, apps and custom systems that help small businesses manage orders, track stock and automate daily work.</p>
+        <div class="hero-actions">
+          <button type="button" class="btn btn-primary" id="heroWizardBtn" data-wizard aria-haspopup="dialog" hidden></button>
+          <a class="btn btn-whatsapp" id="heroCallBtn" href="https://wa.me/9613998193">WhatsApp</a>
+        </div>
+        <div class="offer"><p id="heroOffer">We show you a first prototype for free, then we talk about payment. You know the exact price before you commit to anything.</p></div>
       </div>
-      <p class="hero-hint" id="heroWizardHint"></p>
-      <ul class="hero-facts" id="heroFacts"></ul>
+      <div class="showcase" id="showcase" hidden>
+        <div class="board">
+          <div class="board-head">
+            <strong id="boardTitle"></strong>
+            <span id="demoLabel"></span>
+          </div>
+          <div class="board-body">
+            <div class="revenue">
+              <div><span id="metric"></span><div class="amount" aria-live="polite" dir="ltr"><b id="total"></b><span id="gain"></span></div></div>
+              <div class="period" id="period" role="group" dir="ltr"></div>
+            </div>
+            <div id="trend" dir="ltr"></div>
+            <div class="stats" id="stats"></div>
+          </div>
+        </div>
+        <div class="notification order" id="order"></div>
+        <div class="notification paid" id="paid"></div>
+      </div>
     </div>
   </section>
 
@@ -111,9 +135,11 @@
         <span class="tag" id="productTag"></span>
         <h2 id="productHeading"></h2>
         <p class="about-text" id="productText"></p>
-        <ul class="product-points" id="productPoints"></ul>
       </div>
-      <a class="btn btn-product" id="productBtn"></a>
+      <div class="product-side">
+        <ul class="product-points" id="productPoints"></ul>
+        <a class="btn btn-product" id="productBtn"></a>
+      </div>
     </div>
   </section>
 
@@ -143,7 +169,7 @@
     </div>
   </section>
 
-  <section id="contact" class="section contact-section">
+  <section id="contact" class="section contact-section" tabindex="-1">
     <div class="section-head">
       <span class="tag" id="contactTag"></span>
       <h2 id="contactHeading"></h2>
@@ -180,8 +206,9 @@
   </p>
 </footer>
 
-<script src="content.js?v=20261125b"></script>
-<script src="script.js?v=20261125b"></script>
-<script src="wizard.js?v=20261125b"></script>
+<script src="content.js?v=20261214a"></script>
+<script src="dashboard.js?v=20261214a"></script>
+<script src="script.js?v=20261214a"></script>
+<script src="wizard.js?v=20261214a"></script>
 </body>
 </html>
