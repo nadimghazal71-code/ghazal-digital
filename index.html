@@ -60,7 +60,7 @@
 <link rel="stylesheet" href="assets/fonts/poppins.css">
 <!-- The ?v= token is a cache buster: GitHub Pages serves files with a 10-minute
      cache, so bump it on every page whenever a shared file changes. -->
-<link rel="stylesheet" href="home.css?v=20261215ff">
+<link rel="stylesheet" href="home.css?v=20261215sera">
 </head>
 <body>
 
@@ -120,16 +120,26 @@
     </div>
   </section>
 
-  <section class="section freshfold" aria-labelledby="freshHeading">
-    <div class="fresh-card">
-      <div>
-        <span class="tag" id="freshTag">FreshFold · Interactive demo</span>
-        <h2 id="freshHeading">Run a Beirut laundry for a day</h2>
-        <p id="freshText">Book a pickup as a customer. Then switch to the owner’s dashboard to assign a driver, track the wash and record a payment.</p>
-        <a class="btn btn-primary" href="/demo/" id="freshLink">Try FreshFold</a>
+  <section id="demos" class="section demos" aria-labelledby="demosHeading">
+    <h2 class="sr-only" id="demosHeading">Live demos</h2>
+    <a class="demo-card demo-sera" href="/sera/" id="seraLink" aria-labelledby="seraAction">
+      <img src="sera/assets/img/raouche.webp" width="1672" height="941" loading="lazy" alt="">
+      <div class="demo-body">
+        <span class="tag" id="seraTag">SERA · Interactive demo</span>
+        <h3 id="seraHeading">Dinner above Raouché</h3>
+        <p id="seraText">Drag the sun to choose your dinner time. Pick a rooftop table overlooking the sea and save a personalised invitation.</p>
+        <span class="btn btn-primary" id="seraAction">Try SERA</span>
       </div>
+    </a>
+    <a class="demo-card" href="/demo/" id="freshLink" aria-labelledby="freshAction">
       <img src="demo/van.webp" width="1320" height="440" loading="lazy" alt="">
-    </div>
+      <div class="demo-body">
+        <span class="tag" id="freshTag">FreshFold · Interactive demo</span>
+        <h3 id="freshHeading">Run a Beirut laundry for a day</h3>
+        <p id="freshText">Book a pickup as a customer. Then switch to the owner’s dashboard to assign a driver, track the wash and record a payment.</p>
+        <span class="btn btn-primary" id="freshAction">Try FreshFold</span>
+      </div>
+    </a>
   </section>
 
   <section id="services" class="section">
@@ -218,9 +228,9 @@
   </p>
 </footer>
 
-<script src="content.js?v=20261215ff"></script>
+<script src="content.js?v=20261215sera"></script>
 <script src="dashboard.js?v=20261214b"></script>
-<script src="script.js?v=20261215ff"></script>
+<script src="script.js?v=20261215sera"></script>
 <script src="wizard.js?v=20261214b"></script>
 </body>
 </html>

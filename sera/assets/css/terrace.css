@@ -1,0 +1,143 @@
+/* A short paper reveal over the same evening. Keep the coastline on the right. */
+html{scrollbar-gutter:stable}
+html.choosing{overflow:hidden}
+.view :is(.type,.mast,.dial,.studio,.guide,.halo){transition:opacity .22s ease}
+.choosing .view :is(.type,.mast,.dial,.studio,.guide,.halo){opacity:0!important}
+.sheet{
+ --pad:clamp(22px,3vw,52px);
+ position:fixed;inset:0 auto 0 0;margin:0;border:0;padding:0;
+ width:clamp(575px,46vw,750px);max-width:100%;height:100%;max-height:none;
+ overflow:hidden;background:transparent;color:var(--ink);font:inherit;
+}
+.sheet::backdrop{background:linear-gradient(90deg,#100d0a66,transparent 75%)}
+.sheet-paper{
+ height:100%;display:flex;flex-direction:column;background:var(--linen) url(../img/paper.webp) 0 0/320px;
+ background-blend-mode:multiply;overflow:hidden;
+}
+.sheet-head,.sheet-body,.sheet-foot{padding-inline:var(--pad)}
+.sheet-head{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;padding-top:clamp(14px,3svh,40px);padding-bottom:clamp(15px,2.6svh,28px)}
+.sheet-brand{display:flex;align-items:center;gap:12px;font:500 13px/1.4 var(--text);text-transform:uppercase;letter-spacing:.15em;color:var(--tomato-2);margin-inline-end:auto}
+.sheet-brand img{filter:brightness(.51) saturate(2)}
+.sheet-close{
+ display:grid;place-items:center;background:none;cursor:pointer;width:44px;height:44px;
+ border:1px solid #51403154;border-radius:50%;color:var(--ink);transition:background .2s
+}
+.sheet-close:hover{background:#422c1c12}
+.sheet #sheet-title{max-width:none;width:100%;font-size:clamp(34px,min(4.3vw,6.2svh),62px);outline:none;box-shadow:none}
+.sheet-body{flex:1;overflow-y:auto;overscroll-behavior:contain;min-height:0;scrollbar-width:thin;scrollbar-color:#867b6a55 transparent;padding-bottom:16px}
+.sheet-fields{display:grid;grid-template-columns:1.5fr 1fr .85fr;border-block:1px solid #44352269;padding-block:12px}
+.sheet-fields label{min-width:0;position:relative;display:flex;flex-direction:column;cursor:pointer;gap:2px}
+.sheet-fields label+label{border-inline-start:1px solid #44352242;padding-inline-start:clamp(14px,1.6vw,28px)}
+.sheet-fields label:not(:last-child){padding-inline-end:clamp(14px,1.6vw,28px)}
+.sheet-fields label:after{content:"";position:absolute;bottom:14px;inset-inline-end:calc(clamp(14px,1.6vw,28px) + 4px);width:7px;height:7px;border:solid;border-width:0 1px 1px 0;transform:rotate(45deg);pointer-events:none}
+.sheet-fields label:last-child:after{inset-inline-end:6px}
+.sheet-fields span{color:var(--tomato-2);font-size:13px;text-transform:uppercase;letter-spacing:.1em;font-weight:500}
+.sheet-fields select{width:100%;appearance:none;border:0;background:none;color:inherit;font:400 20px/1.3 var(--text);padding:2px 0;cursor:pointer}
+.sheet-tools,.sheet-foot{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.sheet-tools{font-size:14px;color:var(--muted);margin:5px 0 9px}
+.sheet .mm-steps__list{margin:0}
+.sheet .mm-step{display:block;padding:0;border:0}
+.sheet .mm-step__h,.sheet #mm-step-when,.sheet #mm-step-who,.sheet .mm-plan figcaption,.sheet .mm-hintline,.sheet .mm-chosen{display:none}
+.sheet[data-step=plan] :is(#mm-step-what,#mm-step-review,.sheet-info),
+.sheet[data-step=review] :is(.sheet-fields,.sheet-tools,#mm-step-where,.sheet-foot){display:none}
+.sheet .mm-plan__card{border:1px solid #423b302e;box-shadow:0 5px 18px -12px #48371940;background-color:#fffbf4;margin-inline:auto}
+.sheet .mm-plan__legend{display:grid;grid-template-columns:repeat(3,1fr);width:100%;font-size:14px;gap:5px 12px}
+.sheet .mm-tbl__num{font-size:26px;transform:translateY(-3px)}
+.sheet .mm-tbl__cap{font-size:15px;transform:translateY(-1px);direction:ltr}
+.sheet .mm-tbl__lamp{transform:translateY(-11px)}
+.sheet .mm-plan__labels text{font-size:15px;letter-spacing:0}
+.sheet .mm-plan__labels text:nth-child(2){transform:translateX(-16px)}
+.sheet .mm-tbl__glyphs{translate:0 -5px}
+.sheet .mm-plan__labels text:first-child{transform:translate(33px,15px)}
+.sheet .mm-plan__svg{direction:ltr}
+.sheet .mm-tbl__hit{pointer-events:all}
+.sheet .mm-edit{display:inline-block;padding-block:4px}
+.sheet .mm-where:empty,.sheet .mm-where:has(.mm-hintline){margin:0}
+.sheet-foot{border-top:1px solid #62442a47;padding-block:clamp(14px,2.4svh,30px) max(18px,env(safe-area-inset-bottom))}
+.sheet-selection{display:grid;line-height:1.3;gap:3px}
+.sheet-summary{font-size:16px}
+.sheet-price{font-size:15px;color:var(--tomato-2)}
+.sheet-next{flex:none}
+.sheet .sheet-next:disabled{opacity:1;color:#635b51;background:#dbd2c2}
+.sheet-info{border-block:1px solid #44352255;padding:10px 0;margin-bottom:16px}
+.sheet-info summary{cursor:pointer}
+.sheet-info dl{margin:0;font-size:16px}
+.sheet-info .mm-info__row{display:block;animation:none;border:0;padding:8px 0}
+.sheet-info dt{font-size:13px;margin:0 0 4px}
+.sheet .mm-veg{grid-template-columns:1fr auto;align-items:center;gap:6px 10px}
+.sheet .mm-stepper{grid-row:1/3;grid-column:2}
+.sheet .mm-what__menu{margin-top:6px}
+.sheet #mm-step-review{margin-top:12px;padding:16px 0;border-top:1px solid #44352255}
+.sheet .mm-sentence{font-size:clamp(28px,2.4vw,40px);margin-bottom:14px}
+.sheet .mm-facts>div{grid-template-columns:5.3em minmax(0,1fr) auto;gap:10px}
+.sheet .mm-facts dt{font-size:13px;letter-spacing:.06em}
+.sheet .mm-confirm{width:100%}
+[lang="ar"] .sheet :is(.sheet-brand,.sheet-fields span,.mm-facts dt){letter-spacing:0}
+[lang="ar"] #sheet-time{text-align:right}
+@media(max-width:760px){
+ .sheet{inset:auto 0 0;width:100%;height:94dvh;--pad:clamp(15px,5vw,32px);border-radius:22px 22px 0 0}
+ .sheet::backdrop{background:#0d0a0860}
+ .sheet-head{padding-block:10px 14px;gap:2px 10px}
+ .sheet #sheet-title{font-size:clamp(31px,8.9vw,46px)}
+ .sheet-brand{font-size:12px;letter-spacing:.13em;gap:9px}
+ .sheet-brand img{width:28px}
+ .sheet-close{width:40px;height:40px}
+ .sheet-back{font-size:14px}
+ .sheet-fields{padding-block:9px;grid-template-columns:1.48fr 1fr .84fr}
+ .sheet-fields label+label{padding-inline-start:10px}
+ .sheet-fields label:not(:last-child){padding-inline-end:10px}
+ .sheet-fields label:after{inset-inline-end:15px;bottom:12px}
+ .sheet-fields select{font-size:16px}
+ .sheet-fields span{font-size:12px;letter-spacing:.055em}
+ .sheet-tools{margin:2px 0 5px}
+ .sheet .mm-plan__legend{font-size:13px;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:6px}
+ .sheet-foot{padding-block:12px max(14px,env(safe-area-inset-bottom));gap:10px}
+ .sheet-summary,.sheet-price{font-size:14px}
+ .sheet .sheet-next{padding:10px 16px;max-width:53%;font-size:15px;line-height:1.2}
+ .sheet .mm-facts>div{grid-template-columns:1fr auto;gap:4px 8px}
+ .sheet .mm-facts dt{grid-column:1/-1}
+ .sheet .mm-stepper__b,.sheet .mm-stepper output{width:38px;min-width:38px;height:42px;font-size:22px;line-height:42px}
+}
+@media(max-width:365px){
+ .sheet-fields span{font-size:12px;letter-spacing:0}
+ .sheet-fields label+label{padding-inline-start:6px}
+ .sheet-fields label:after{inset-inline-end:10px;width:5px;height:5px}
+ .sheet-fields label:not(:last-child){padding-inline-end:5px}
+ .sheet-brand img{display:none}
+ .sheet-fields select{font-size:16px}
+ .sheet-tools,.sheet .mm-plan__toggle{font-size:14px}
+ .sheet-back{white-space:nowrap}
+}
+@media(prefers-reduced-motion:no-preference){
+ .sheet[open]{animation:unfold .38s cubic-bezier(.2,.72,.19,1) both}
+ .sheet[open]::backdrop{animation:veil .32s ease-out}
+ .sheet[open].leaving::backdrop{animation:veil .21s ease-in reverse}
+ .sheet.leaving .sheet-paper{pointer-events:none}
+ .sheet[open] .sheet-paper{animation:settle .38s ease-out}
+ @keyframes unfold{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+ @keyframes veil{from{opacity:0}}
+ @keyframes settle{from{transform:translateX(-18px)}}
+ @media(max-width:760px){
+  .sheet[open]{animation:rise .35s cubic-bezier(.18,.72,.19,1)}
+  .sheet[open] .sheet-paper{animation:none}
+  @keyframes rise{from{transform:translateY(100%)}}
+ }
+}
+
+@media(min-width:761px) and (max-height:835px){
+ .sheet{width:clamp(530px,44vw,650px)}
+ .sheet #sheet-title{font-size:clamp(32px,5svh,48px)}
+ .sheet-head{gap:0 12px;padding-block:8px 14px}
+ .sheet-fields{padding-block:8px}
+ .sheet-tools{margin:2px 0 5px}
+ .sheet-foot{padding-block:12px}
+ .sheet .mm-plan__card{max-width:max(440px,65svh)}
+}
+@media(max-width:760px){
+ .sheet .mm-plan__draw{max-width:345px}
+ .sheet .mm-tbl__glyphs{translate:0 -4px}
+ .sheet .mm-tbl__num{font-size:25px}
+ .sheet .mm-tbl__cap{font-size:16px}
+ .sheet[data-step=review] .sheet-brand{display:none}
+ .sheet-back{margin-inline-end:auto}
+}

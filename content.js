@@ -56,8 +56,15 @@ const CONTENT = {
     langSwitch: { aria: "Change language" },
     call: { label: "Chat with us on WhatsApp", href: wa("Hi, I saw your website and I'd like to ask about something for my business."), style: "whatsapp" },
 
+    demos: "Live demos",
+    sera: {
+      tag: "SERA · Interactive demo",
+      heading: "Dinner above Raouché",
+      text: "Drag the sun to choose your dinner time. Pick a rooftop table overlooking the sea and save a personalised invitation.",
+      action: "Try SERA"
+    },
     freshfold: {
-      nav: "Live demo", tag: "FreshFold · Interactive demo",
+      tag: "FreshFold · Interactive demo",
       heading: "Run a Beirut laundry for a day",
       text: "Book a pickup as a customer. Then switch to the owner’s dashboard to assign a driver, track the wash and record a payment.",
       action: "Try FreshFold"
@@ -251,8 +258,15 @@ const CONTENT = {
     langSwitch: { aria: "تغيير اللغة" },
     call: { label: "تواصل معنا على واتساب", href: wa("مرحبًا، رأيت موقعكم وأودّ أن أسأل عن شيء يخص عملي."), style: "whatsapp" },
 
+    demos: "تجارب تفاعلية",
+    sera: {
+      tag: "SERA · تجربة تفاعلية",
+      heading: "عشاء على سطح مطلّ على الروشة",
+      text: "حرّك الشمس لتختار وقت العشاء، ثم اختر طاولتك المطلّة على البحر واحفظ دعوتك باسمك.",
+      action: "جرّب SERA"
+    },
     freshfold: {
-      nav: "جرّب النظام", tag: "FreshFold · تجربة تفاعلية",
+      tag: "FreshFold · تجربة تفاعلية",
       heading: "أدِر مغسلة في بيروت ليوم واحد",
       text: "احجز موعد استلام بصفتك زبونًا، ثم انتقل إلى لوحة الإدارة لتعيين السائق ومتابعة الغسيل وتسجيل الدفعة.",
       action: "جرّب FreshFold"
@@ -445,8 +459,15 @@ const CONTENT = {
     langSwitch: { aria: "Ghayyer el lugha" },
     call: { label: "7kina 3al WhatsApp", href: wa("Marhaba, shefet el website w badde es2al 3an shi la sheghle."), style: "whatsapp" },
 
+    demos: "Jarrib l demos",
+    sera: {
+      tag: "SERA · Live demo",
+      heading: "3asha 3al rooftop bel Rawche",
+      text: "7arrik l shames la tekhtar wa2t l 3asha. Na22e tawltak 3al ba7er w nazzel l invitation b esmak.",
+      action: "Jarrib SERA"
+    },
     freshfold: {
-      nav: "Jarrib l demo", tag: "FreshFold · Live demo",
+      tag: "FreshFold · Live demo",
       heading: "Law 3andak maghsale b Beirut…",
       text: "E7joz pickup ka2annak l zboun. Ba3den fout 3al dashboard ka2annak sa7eb l maghsale, 3ayyen l chauffeur, teba3 l ghasil w sajjel l daf3a.",
       action: "Jarrib FreshFold"

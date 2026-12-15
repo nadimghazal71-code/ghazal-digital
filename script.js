@@ -68,23 +68,22 @@ function setMenu(open) {
   if (open) $("navLinks").querySelector("a").focus();
 }
 
-// FreshFold offers Arabic and English. Keep Arabizi visitors in Latin script.
-function demoURL() {
-  return "/demo/?lang=" + (lang === "ar" ? "ar" : "en");
-}
-
-function renderFreshFold() {
-  const copy = t().freshfold;
-  $("freshTag").textContent = copy.tag;
-  $("freshHeading").textContent = copy.heading;
-  $("freshText").textContent = copy.text;
-  $("freshLink").textContent = copy.action;
-  $("freshLink").href = demoURL();
+// Both demos support Arabic and English. Keep Arabizi visitors in Latin script.
+function renderDemos() {
+  const demoLang = lang === "ar" ? "ar" : "en";
+  $("demosHeading").textContent = t().demos;
+  for (const [id, copy, route] of [["sera", t().sera, "sera"], ["fresh", t().freshfold, "demo"]]) {
+    $(id + "Tag").textContent = copy.tag;
+    $(id + "Heading").textContent = copy.heading;
+    $(id + "Text").textContent = copy.text;
+    $(id + "Action").textContent = copy.action;
+    $(id + "Link").href = "/" + route + "/?lang=" + demoLang;
+  }
 }
 
 function renderNav() {
   const h = t().hero;
-  $("navLinks").innerHTML = [[demoURL(), t().freshfold.nav], ...t().nav.slice(0,-1), ["#about", h.about], t().nav.at(-1)]
+  $("navLinks").innerHTML = [["#demos", t().demos], ...t().nav.slice(0,-1), ["#about", h.about], t().nav.at(-1)]
     .map(([href,label]) => `<a href="${href}">${label}</a>`).join("");
   $("navToggle").setAttribute("aria-label", h.menu);
   $("talk").innerHTML = h.talk + icon("up");
@@ -267,7 +266,7 @@ function renderAll() {
   renderMeta();
   renderNav();
   renderHero();
-  renderFreshFold();
+  renderDemos();
   renderServices();
   renderProduct();
   renderProcess();
