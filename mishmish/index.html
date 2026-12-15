@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en" dir="ltr" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MISHMISH · Dinner above Beirut · Interactive demo by Ghazal Digital</title>
+<meta name="description" content="A fictional rooftop supper club on the Beirut coast. Move the sun over the city to choose your seating. An interactive demo by Ghazal Digital.">
+<meta name="theme-color" content="#1b2236">
+<link rel="canonical" href="https://ghazaldigital.com/mishmish/">
+<meta property="og:title" content="MISHMISH · Dinner above Beirut · Ghazal Digital">
+<meta property="og:description" content="Book a table at a fictional Beirut rooftop supper club by moving the sun. An interactive demo by Ghazal Digital.">
+<meta property="og:image" content="https://ghazaldigital.com/mishmish/assets/scene/poster-sunset-d.webp">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; form-action 'none'">
+<link rel="icon" href="assets/img/seal.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/bodoni-moda-latin-opsz-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/jost-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="assets/scene/poster-sunset-m.webp" media="(max-aspect-ratio: 1/1)" fetchpriority="high">
+<link rel="preload" as="image" href="assets/scene/poster-sunset-d.webp" media="(min-aspect-ratio: 1/1)" fetchpriority="high">
+<link rel="stylesheet" href="assets/css/mishmish.css">
+<script src="assets/js/boot.js"></script>
+<script type="module" src="assets/js/main.js"></script>
+</head>
+<body class="mm">
+<a class="mm-skip" href="#reserve" data-i18n="skip">Skip to the booking</a>
+
+<header class="mm-top">
+  <div class="mm-lang">
+    <label for="mm-lang" class="mm-sr" data-i18n="language">Language</label>
+    <select id="mm-lang" class="mm-lang__select">
+      <option value="en">English</option>
+      <option value="ar">Arabic</option>
+      <option value="de">Deutsch</option>
+      <option value="fr">Français</option>
+      <option value="it">Italiano</option>
+    </select>
+  </div>
+  <a class="mm-studio" href="https://ghazaldigital.com/" data-i18n="studio">Interactive demo by Ghazal Digital</a>
+</header>
+
+<main id="main">
+  <!-- The opening scene and the sun-to-plate transition share one pinned stage -->
+  <section class="mm-hero" id="top" aria-labelledby="mm-h1">
+    <div class="mm-stage">
+      <div class="mm-scene" aria-hidden="true">
+        <picture class="mm-poster">
+          <source media="(max-aspect-ratio: 1/1)" srcset="assets/scene/poster-sunset-m.webp">
+          <img src="assets/scene/poster-sunset-d.webp" alt="" width="1600" height="1000" fetchpriority="high" decoding="async">
+        </picture>
+        <canvas class="mm-canvas"></canvas>
+      </div>
+
+      <div class="mm-poster-type">
+        <div class="mm-wordmark" role="img" aria-label="MISHMISH مشمش"></div>
+        <h1 id="mm-h1" class="mm-h1"><span data-i18n="h1">Dinner above Beirut.</span></h1>
+        <p class="mm-sub" data-i18n="sub">A rooftop supper club on the Mediterranean.</p>
+        <p class="mm-hint" data-i18n="hint">Drag the sun to choose your seating.</p>
+      </div>
+
+      <div class="mm-sun" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="57" data-i18n-aria="sunLabel" aria-label="The sun: drag to choose your seating">
+        <span class="mm-sun__ring" aria-hidden="true"></span>
+        <span class="mm-sun__chip" aria-hidden="true"><b class="mm-sun__time"></b> <span class="mm-sun__name"></span></span>
+        <span class="mm-sun__hint" aria-hidden="true" data-i18n="hint">Drag the sun to choose your seating.</span>
+      </div>
+
+      <form class="mm-bar" aria-labelledby="mm-bar-title">
+        <h2 id="mm-bar-title" class="mm-sr" data-i18n="barTitle">Reserve a table</h2>
+        <div class="mm-bar__date">
+          <label for="mm-date" data-i18n="date">Date</label>
+          <select id="mm-date" class="mm-date"></select>
+        </div>
+        <fieldset class="mm-seatings">
+          <legend data-i18n="seating">Seating</legend>
+          <div class="mm-seatings__row"></div>
+        </fieldset>
+        <div class="mm-bar__actions">
+          <a class="mm-btn mm-btn--primary" href="#reserve" data-action="choose-table"><span data-i18n="chooseTable">Choose a table</span></a>
+          <a class="mm-link" href="#menu" data-action="explore-menu" data-i18n="exploreMenu">Explore the menu</a>
+        </div>
+      </form>
+
+      <!-- transition layer: horizon becomes the edge of the tablecloth, the sun becomes a plate -->
+      <div class="mm-handoff" aria-hidden="true">
+        <div class="mm-cloth"><div class="mm-cloth__hem"></div></div>
+        <div class="mm-disc"><div class="mm-disc__sun"></div><img class="mm-disc__plate" alt="" src="assets/scene/plate.webp" width="1024" height="1024" decoding="async" loading="lazy"><img class="mm-disc__dish" alt="" src="assets/scene/dish-apricot.webp" width="1024" height="1024" decoding="async" loading="lazy"></div>
+      </div>
+      <div class="mm-course1" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <section class="mm-menu" id="menu" aria-labelledby="mm-menu-title">
+    <header class="mm-menu__head">
+      <p class="mm-kicker" data-i18n="menuKicker">The menu</p>
+      <h2 id="mm-menu-title" class="mm-h2" data-i18n="menuTitle">Three courses, from the last light to the first star.</h2>
+    </header>
+    <div class="mm-courses"></div>
+  </section>
+
+  <section class="mm-info" aria-labelledby="mm-info-title">
+    <h2 id="mm-info-title" class="mm-h2" data-i18n="infoTitle">Before you book</h2>
+    <dl class="mm-info__list"></dl>
+  </section>
+
+  <section class="mm-reserve" id="reserve" aria-labelledby="mm-reserve-title" tabindex="-1">
+    <header class="mm-reserve__head">
+      <p class="mm-kicker" data-i18n="reserveKicker">Reservations</p>
+      <h2 id="mm-reserve-title" class="mm-h2" data-i18n="reserveTitle">Your table above the sea</h2>
+      <div class="mm-lang mm-lang--inline">
+        <label for="mm-lang2" class="mm-sr" data-i18n="language">Language</label>
+        <select id="mm-lang2" class="mm-lang__select">
+          <option value="en">English</option>
+          <option value="ar">Arabic</option>
+          <option value="de">Deutsch</option>
+          <option value="fr">Français</option>
+          <option value="it">Italiano</option>
+        </select>
+      </div>
+    </header>
+    <div class="mm-steps"></div>
+  </section>
+
+  <section class="mm-invite" id="invitation" aria-labelledby="mm-invite-title" hidden>
+    <h2 id="mm-invite-title" class="mm-h2" data-i18n="inviteTitle">Your invitation</h2>
+    <div class="mm-invite__body"></div>
+  </section>
+
+  <aside class="mm-studio-cta" aria-labelledby="mm-cta-title" hidden>
+    <h2 id="mm-cta-title" class="mm-h3" data-i18n="ctaTitle">Want this for your business?</h2>
+    <p data-i18n="ctaBody">MISHMISH is a fictional restaurant. Ghazal Digital designs and builds booking experiences like this one for real venues.</p>
+    <a class="mm-link mm-cta-link" href="https://ghazaldigital.com/?lang=en#contact" data-i18n="ctaLink">Talk to Ghazal Digital</a>
+  </aside>
+</main>
+
+<footer class="mm-foot">
+  <div class="mm-foot__seal" aria-hidden="true"></div>
+  <p data-i18n="footNote">MISHMISH is a fictional supper club. Reservations on this page are simulated and stay in your browser.</p>
+  <p><a href="https://ghazaldigital.com/" data-i18n="studio">Interactive demo by Ghazal Digital</a> · <a href="CREDITS.md" data-i18n="credits">Credits</a></p>
+</footer>
+<div class="mm-live mm-sr" aria-live="polite"></div>
+</body>
+</html>
