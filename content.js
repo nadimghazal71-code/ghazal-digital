@@ -56,6 +56,12 @@ const CONTENT = {
     langSwitch: { aria: "Change language" },
     call: { label: "Chat with us on WhatsApp", href: wa("Hi, I saw your website and I'd like to ask about something for my business."), style: "whatsapp" },
 
+    freshfold: {
+      nav: "Live demo", tag: "FreshFold · Interactive demo",
+      heading: "Run a Beirut laundry for a day",
+      text: "Book a pickup as a customer. Then switch to the owner’s dashboard to assign a driver, track the wash and record a payment.",
+      action: "Try FreshFold"
+    },
     hero: {
       "title": "Software built for",
       "accent": "your business.",
@@ -245,6 +251,12 @@ const CONTENT = {
     langSwitch: { aria: "تغيير اللغة" },
     call: { label: "تواصل معنا على واتساب", href: wa("مرحبًا، رأيت موقعكم وأودّ أن أسأل عن شيء يخص عملي."), style: "whatsapp" },
 
+    freshfold: {
+      nav: "جرّب النظام", tag: "FreshFold · تجربة تفاعلية",
+      heading: "أدِر مغسلة في بيروت ليوم واحد",
+      text: "احجز موعد استلام بصفتك زبونًا، ثم انتقل إلى لوحة الإدارة لتعيين السائق ومتابعة الغسيل وتسجيل الدفعة.",
+      action: "جرّب FreshFold"
+    },
     hero: {
       "title": "برمجيات مصمّمة",
       "accent": "خصيصًا لعملك.",
@@ -433,6 +445,12 @@ const CONTENT = {
     langSwitch: { aria: "Ghayyer el lugha" },
     call: { label: "7kina 3al WhatsApp", href: wa("Marhaba, shefet el website w badde es2al 3an shi la sheghle."), style: "whatsapp" },
 
+    freshfold: {
+      nav: "Jarrib l demo", tag: "FreshFold · Live demo",
+      heading: "Law 3andak maghsale b Beirut…",
+      text: "E7joz pickup ka2annak l zboun. Ba3den fout 3al dashboard ka2annak sa7eb l maghsale, 3ayyen l chauffeur, teba3 l ghasil w sajjel l daf3a.",
+      action: "Jarrib FreshFold"
+    },
     hero: {
       "title": "Software 3a add",
       "accent": "sheghlak.",

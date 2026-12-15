@@ -485,3 +485,22 @@ body:has(.wizard[open]) { overflow: hidden; }
   .btn-primary:hover .i-arrow { translate: 3px 0 }
   [dir=rtl] .btn-primary:hover .i-arrow { translate: -3px 0 }
 }
+
+/* FreshFold, the first-party laundry demo */
+.nav-links a[href^="/demo/"]{color:#c2b8ff;white-space:nowrap}
+.nav-links a[href^="/demo/"]:hover{color:white}
+.freshfold{padding-bottom:0}
+.fresh-card{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:5%;padding:clamp(24px,3.4vw,44px);border:var(--rule);border-radius:24px;background:radial-gradient(ellipse at 85% 30%,#5834c250,transparent 62%),#12152c}
+.fresh-card h2{font-size:clamp(26px,2.6vw,36px)}
+.fresh-card p{margin:14px 0 21px;color:var(--text-dim);line-height:1.7}
+.fresh-card img{width:100%;height:100%;max-height:245px;object-fit:cover;border-radius:16px}
+.fresh-card .btn{padding:13px 21px}
+@media(min-width:951px) and (max-width:1180px){
+  .nav-links{gap:14px;font-size:13px}
+  .nav-actions{gap:12px}
+  .nav-inner{gap:10px}
+}
+@media(max-width:820px){
+  .fresh-card{grid-template-columns:1fr;gap:22px}
+  .fresh-card img{grid-row:1;height:auto;aspect-ratio:2.5}
+}
