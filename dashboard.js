@@ -61,15 +61,15 @@ function updateChart() {
   const labels = s.days === 7 ? d.days : points.map((_,i) => Math.max(1,Math.round(s.days*i/(points.length-1))));
   $("trend").innerHTML = `<svg viewBox="0 0 380 155" aria-hidden="true">
     <defs>
-      <linearGradient id="line"><stop stop-color="#498bff"/><stop offset=".55" stop-color="#8c70ff"/><stop offset="1" stop-color="#d09aff"/></linearGradient>
-      <linearGradient id="area" x2="0" y2="1"><stop stop-color="#9463ff" stop-opacity=".58"/><stop offset="1" stop-color="#604bf1" stop-opacity="0"/></linearGradient>
+      <linearGradient id="line"><stop stop-color="#35d9a0"/><stop offset=".55" stop-color="#60f4b9"/><stop offset="1" stop-color="#83f8ca"/></linearGradient>
+      <linearGradient id="area" x2="0" y2="1"><stop stop-color="#60f4b9" stop-opacity=".26"/><stop offset="1" stop-color="#35d9a0" stop-opacity="0"/></linearGradient>
     </defs>
-    <path d="M10 16H370M10 54H370M10 92H370M10 130H370" stroke="#b1b6ff" stroke-opacity=".19" stroke-dasharray="4 4"/>
+    <path d="M10 16H370M10 54H370M10 92H370M10 130H370" stroke="#b5ceca" stroke-opacity=".14" stroke-dasharray="4 4"/>
     <path d="${line} V134 H10Z" fill="url(#area)"/>
     <path d="${line}" fill="none" stroke="url(#line)" stroke-linecap="round" stroke-width="3.5" pathLength="1" class="curve"/>
     ${points.map(([x,y],i) => `<g><text x="${x}" y="151" text-anchor="middle">${labels[i]}</text>
-      <circle cx="${x}" cy="${y}" r="10" fill="#c191ff" opacity=".22"/>
-      <circle cx="${x}" cy="${y}" r="4.8" fill="#b37aff" stroke="white" stroke-width="2"/>
+      <circle cx="${x}" cy="${y}" r="10" fill="#60f4b9" opacity=".2"/>
+      <circle cx="${x}" cy="${y}" r="4.8" fill="#60f4b9" stroke="#faf8f4" stroke-width="2"/>
       <rect x="${x-dx/2}" width="${dx}" height="135" fill="transparent"><title>${money(s.values[i])}</title></rect>
     </g>`).join("")}
   </svg>`;
