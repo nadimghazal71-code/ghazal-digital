@@ -4,7 +4,7 @@
   runs on load and again whenever the language is switched.
 
   Also wires up the mobile nav, the two enquiry forms (tabbed, with #fix and
-  #build links that open the right one), and the interactive dashboard.
+  #build links that open the right one), and the interactive bakery order.
 */
 
 const LANG_KEY = "lang";

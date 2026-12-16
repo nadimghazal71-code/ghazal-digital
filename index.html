@@ -23,7 +23,7 @@
 <meta property="og:image:alt" content="Ghazal — Digital Solutions">
 <meta name="twitter:card" content="summary_large_image">
 
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon.svg?v=20261216bakery" type="image/svg+xml">
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 
@@ -60,13 +60,13 @@
 <link rel="stylesheet" href="assets/fonts/poppins.css">
 <!-- The ?v= token is a cache buster: GitHub Pages serves files with a 10-minute
      cache, so bump it on every page whenever a shared file changes. -->
-<link rel="stylesheet" href="home.css?v=20261216mint">
+<link rel="stylesheet" href="home.css?v=20261216bakery">
 </head>
 <body>
 
 <header class="navbar">
   <div class="nav-inner">
-    <a href="#top" class="logo" dir="ltr"><img src="assets/logo-mark.svg" alt="" width="26" height="44"><span>Ghazal <b>Digital</b></span></a>
+    <a href="#top" class="logo" dir="ltr"><img src="assets/logo-mark.svg?v=20261216bakery" alt="" width="26" height="44"><span>Ghazal <b>Digital</b></span></a>
     <nav class="nav-links" id="navLinks"></nav>
     <div class="nav-actions">
       <label class="language">
@@ -91,32 +91,37 @@
     <div class="hero-inner">
       <div class="hero-content">
         <p class="tag" id="locationTag">Software studio in Lebanon</p>
-        <h1 id="heroTitle">Software built for <span>your business.</span></h1>
-        <p class="hero-text" id="heroText">We build websites, apps and custom systems that help small businesses manage orders, track stock and automate daily work.</p>
+        <h1 id="heroTitle">Orders, stock and deliveries. <span>One system.</span></h1>
+        <p class="hero-text" id="heroText">We build websites and apps for Lebanese businesses. Try handling an order at a Beirut bakery.</p>
         <div class="hero-actions">
           <button type="button" class="btn btn-primary" id="heroWizardBtn" data-wizard aria-haspopup="dialog" hidden></button>
           <a class="btn btn-whatsapp" id="heroCallBtn" href="https://wa.me/9613998193">WhatsApp</a>
         </div>
         <div class="offer"><p id="heroOffer">We show you a first prototype for free, then we talk about payment. You know the exact price before you commit to anything.</p></div>
       </div>
-      <div class="showcase" id="showcase" hidden>
-        <div class="board">
-          <div class="board-head">
-            <strong id="boardTitle"></strong>
-            <span id="demoLabel"></span>
-          </div>
-          <div class="board-body">
-            <div class="revenue">
-              <div><span id="metric"></span><div class="amount" aria-live="polite" dir="ltr"><b id="total"></b><span id="gain"></span></div></div>
-              <div class="period" id="period" role="group" dir="ltr"></div>
-            </div>
-            <div id="trend" dir="ltr"></div>
-            <div class="stats" id="stats"></div>
-          </div>
+      <section class="ticket" id="showcase" aria-labelledby="shopName demoLabel" hidden>
+        <div class="ticket-photo">
+          <img src="assets/manoushe.webp" alt="" width="1152" height="384" fetchpriority="high">
+          <span id="demoLabel"></span>
+          <strong id="shopName"></strong>
         </div>
-        <div class="notification order" id="order"></div>
-        <div class="notification paid" id="paid"></div>
-      </div>
+        <div class="ticket-body">
+          <div class="ticket-row ticket-heading">
+            <strong id="orderNumber"></strong>
+            <span id="orderStatus" role="status" aria-atomic="true"></span>
+          </div>
+          <div class="ticket-row ticket-item">
+            <span id="orderItem"></span><bdi dir="ltr">$6.00</bdi>
+          </div>
+          <div id="deliveryArea"></div>
+          <div class="ticket-row stock"><span id="stockLabel"></span><strong id="stockCount" dir="ltr"></strong></div>
+          <div class="ticket-row driver-row">
+            <label id="driverLabel" for="driverChoice"></label>
+            <select id="driverChoice"></select>
+          </div>
+          <button type="button" id="orderAction" aria-describedby="orderStatus"></button>
+        </div>
+      </section>
     </div>
   </section>
 
@@ -228,9 +233,9 @@
   </p>
 </footer>
 
-<script src="content.js?v=20261215sera"></script>
-<script src="dashboard.js?v=20261216mint"></script>
-<script src="script.js?v=20261215sera"></script>
+<script src="content.js?v=20261216bakery"></script>
+<script src="dashboard.js?v=20261216bakery"></script>
+<script src="script.js?v=20261216bakery"></script>
 <script src="wizard.js?v=20261214b"></script>
 </body>
 </html>

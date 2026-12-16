@@ -70,34 +70,38 @@ const CONTENT = {
       action: "Try FreshFold"
     },
     hero: {
-      "title": "Software built for",
-      "accent": "your business.",
-      "text": "We build websites, apps and custom systems that help small businesses manage orders, track stock and automate daily work.",
+      "title": "Orders, stock and deliveries.",
+      "accent": "One system.",
+      "text": "We build websites and apps for Lebanese businesses. Try handling an order at a Beirut bakery.",
       "location": "Software studio in Lebanon",
       "start": "Start a project",
       "talk": "Let’s talk",
       "about": "About",
       "menu": "Menu",
       "demo": {
-        "title": "Business overview",
-        "sample": "Demo",
-        "metric": "Total sales",
-        "range": "Sales period in days",
-        "sales": "Orders",
-        "people": "Customers",
-        "order": "New order",
-        "city": "Beirut",
-        "paid": "Payment received",
-        "now": "Just now",
-        "days": [
-          "Mon",
-          "Tue",
-          "Wed",
-          "Thu",
-          "Fri",
-          "Sat",
-          "Sun"
-        ]
+        "demo": "Interactive demo",
+        "shop": "Hamra Bakery",
+        "order": "Order",
+        "item": "Zaatar man’oushe",
+        "area": "Deliver to Gemmayze",
+        "stock": "Dough balls left",
+        "driver": "Choose a driver",
+        "names": [
+          "Jad",
+          "Maya"
+        ],
+        "states": [
+          "New order",
+          "Stock updated",
+          "Out for delivery"
+        ],
+        "actions": [
+          "Accept order",
+          "Assign driver",
+          "Try again"
+        ],
+        "pending": "Unassigned",
+        "assigned": "Driver"
       },
       "offer": "<b>We show you a first prototype for free</b>, then we talk about payment. You know the exact price before you commit to anything."
     },
@@ -272,34 +276,38 @@ const CONTENT = {
       action: "جرّب FreshFold"
     },
     hero: {
-      "title": "برمجيات مصمّمة",
-      "accent": "خصيصًا لعملك.",
-      "text": "نبني مواقع وتطبيقات وأنظمة تساعد أصحاب المشاريع الصغيرة على إدارة الطلبات ومتابعة المخزون وأتمتة المهام اليومية.",
+      "title": "الطلبات والمخزون والتوصيل.",
+      "accent": "بنظام واحد.",
+      "text": "منصمّم مواقع وتطبيقات للمحلّات بلبنان. جرّب كيف بتستلم طلب وبتبعته من فرن ببيروت.",
       "location": "استوديو برمجيات في لبنان",
       "start": "ابدأ مشروعك",
       "talk": "تواصل معنا",
       "about": "من نحن",
       "menu": "القائمة",
       "demo": {
-        "title": "نظرة عامة",
-        "sample": "تجريبي",
-        "metric": "إجمالي المبيعات",
-        "range": "فترة المبيعات بالأيام",
-        "sales": "الطلبات",
-        "people": "الزبائن",
-        "order": "طلب جديد",
-        "city": "بيروت",
-        "paid": "تم استلام الدفعة",
-        "now": "الآن",
-        "days": [
-          "إثن",
-          "ثلا",
-          "أرب",
-          "خمي",
-          "جمع",
-          "سبت",
-          "أحد"
-        ]
+        "demo": "تجربة تفاعلية",
+        "shop": "فرن الحمرا",
+        "order": "طلب",
+        "item": "منقوشة زعتر",
+        "area": "توصيل عالجمّيزة",
+        "stock": "كرات العجين المتبقية",
+        "driver": "اختار السائق",
+        "names": [
+          "جاد",
+          "مايا"
+        ],
+        "states": [
+          "طلب جديد",
+          "تحدّث المخزون",
+          "الطلب عالطريق"
+        ],
+        "actions": [
+          "اقبل الطلب",
+          "عيّن السائق",
+          "جرّب من جديد"
+        ],
+        "pending": "بعد ما تعيّن",
+        "assigned": "السائق"
       },
       "offer": "<b>نُريك أول نموذج (prototype) مجانًا</b>، ثم نتحدث عن الدفع. تعرف السعر بالتمام قبل أن تلتزم بأي شيء."
     },
@@ -473,34 +481,38 @@ const CONTENT = {
       action: "Jarrib FreshFold"
     },
     hero: {
-      "title": "Software 3a add",
-      "accent": "sheghlak.",
-      "text": "Mna3mel websites, apps w systems ta tlemm l talabet, tetba3 l stock w twaffer wa2et 3al sheghel l yawme.",
+      "title": "Talabet, stock w delivery.",
+      "accent": "B system wa7ad.",
+      "text": "Mna3mel websites w apps lal ma7allet b Lebnen. Jarrib testa2bel talab w teb3ato men forn b Beirut.",
       "location": "Software studio b Lebnen",
       "start": "Yalla nballesh",
       "talk": "7kina",
       "about": "Meen ne7na",
       "menu": "Menu",
       "demo": {
-        "title": "El sheghel",
-        "sample": "Demo",
-        "metric": "Majmou3 l mabi3at",
-        "range": "3adad l iyem",
-        "sales": "Talabet",
-        "people": "Zabeyen",
-        "order": "Talab jdid",
-        "city": "Beirut",
-        "paid": "Weslet l daf3a",
-        "now": "Halla2",
-        "days": [
-          "Mon",
-          "Tue",
-          "Wed",
-          "Thu",
-          "Fri",
-          "Sat",
-          "Sun"
-        ]
+        "demo": "Jarrib l demo",
+        "shop": "Forn l Hamra",
+        "order": "Talab",
+        "item": "Man2oushet za3tar",
+        "area": "Delivery 3al Gemmayze",
+        "stock": "Krayyet l 3ajin",
+        "driver": "Na22e chauffeur",
+        "names": [
+          "Jad",
+          "Maya"
+        ],
+        "states": [
+          "Talab jdid",
+          "L stock t7addas",
+          "3al tari2"
+        ],
+        "actions": [
+          "2bal l talab",
+          "3ayyen chauffeur",
+          "Jarrib marra tenye"
+        ],
+        "pending": "Ba3d ma n3ayan",
+        "assigned": "Chauffeur"
       },
       "offer": "<b>Mnfarjik awwal prototype bbalesh</b>, w ba3den men7ke bel masari. Bta3ref el se3er bel tamem abel ma teltizim b shi."
     },
