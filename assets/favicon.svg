@@ -1,17 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#022F30"/><svg x="22" y="10" width="48" height="80" viewBox="16 0 60 100">
-<path d="M42 42 C36 30 32 18 36 3 C39 17 43 29 48 41 Z" fill="#83F8CA"/>
-<path d="M48 42 C44 30 43 18 48 4 C48 18 50 30 54 43 Z" fill="#60F4B9"/>
-<path d="M35.6 30 L39.6 29.2 M34.6 22 L38.4 21.4 M44.6 26 L48.8 26 M44.4 18 L48.2 18.2" stroke="#022F30" stroke-width="1.1" stroke-linecap="round" opacity="0.55"/>
-<polygon points="35,48 19,37 29,51" fill="#35D9A0"/>
-<polygon points="33,49 23,40.5 30,50" fill="#83F8CA"/>
-<polygon points="33,52 44,41 52,44" fill="#7CF5C4"/>
-<polygon points="33,52 52,44 56,52" fill="#5BE8B0"/>
-<polygon points="52,44 72,66 56,52" fill="#4FDDA7"/>
-<polygon points="56,52 72,66 70,71 63,73" fill="#3FCF9A"/>
-<polygon points="33,52 56,52 63,73 50,65" fill="#33C08E"/>
-<polygon points="33,52 50,65 41,76" fill="#2AAE82"/>
-<polygon points="50,65 52,98 41,76" fill="#229A74"/>
-<polygon points="33,52 41,76 30,98" fill="#2BA67C"/>
-<polygon points="41,76 52,98 30,98" fill="#1E8D6B"/>
-<polygon points="53,49.5 57.5,50.6 54.2,52.2" fill="#022F30"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#102827"/><svg x="22" y="10" width="48" height="80" viewBox="16 0 60 100">
+<path d="M42 42 C36 30 32 18 36 3 C39 17 43 29 48 41 Z" fill="#A3DBC3"/>
+<path d="M48 42 C44 30 43 18 48 4 C48 18 50 30 54 43 Z" fill="#8CCFB2"/>
+<path d="M35.6 30 L39.6 29.2 M34.6 22 L38.4 21.4 M44.6 26 L48.8 26 M44.4 18 L48.2 18.2" stroke="#102827" stroke-width="1.1" stroke-linecap="round" opacity="0.55"/>
+<polygon points="35,48 19,37 29,51" fill="#6CB89A"/>
+<polygon points="33,49 23,40.5 30,50" fill="#A3DBC3"/>
+<polygon points="33,52 44,41 52,44" fill="#A0D6BF"/>
+<polygon points="33,52 52,44 56,52" fill="#88C9AE"/>
+<polygon points="52,44 72,66 56,52" fill="#7CBFA3"/>
+<polygon points="56,52 72,66 70,71 63,73" fill="#70B497"/>
+<polygon points="33,52 56,52 63,73 50,65" fill="#63A68A"/>
+<polygon points="33,52 50,65 41,76" fill="#57977D"/>
+<polygon points="50,65 52,98 41,76" fill="#4B866F"/>
+<polygon points="33,52 41,76 30,98" fill="#518F76"/>
+<polygon points="41,76 52,98 30,98" fill="#437A64"/>
+<polygon points="53,49.5 57.5,50.6 54.2,52.2" fill="#102827"/>
 </svg></svg>

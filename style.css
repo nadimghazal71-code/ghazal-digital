@@ -4,26 +4,26 @@
 */
 :root {
   /* Brand palette — same tokens as home.css */
-  --bg: #022f30;
-  --bg-deep: #012425;
-  --bg-soft: #073b3b;
-  --card: #0d4644;
-  --text: #faf8f4;
-  --text-dim: #b5ceca;
-  --text-mute: #8aaba6;
-  --border: #215451;
-  --mint: #60f4b9;
-  --mint-hover: #83f8ca;
-  --mint-2: #35d9a0;
-  --on-mint: #022f30;
-  --danger: #ff8f80;
+  --bg: #102827;
+  --bg-deep: #0c2021;
+  --bg-soft: #15302f;
+  --card: #1a3836;
+  --text: #f2efe8;
+  --text-dim: #aebdb9;
+  --text-mute: #869a96;
+  --border: #29433f;
+  --mint: #8ccfb2;
+  --mint-hover: #a3dbc3;
+  --mint-2: #6cb89a;
+  --on-mint: #102827;
+  --danger: #e8968a;
   --primary: var(--mint);
   --secondary: var(--mint-2);
   --accent: var(--mint);
   --accent-2: var(--mint-2);
   --radius: 18px;
   --max-width: 1100px;
-  --shadow: 0 10px 30px rgba(0,20,21,0.4);
+  --shadow: 0 10px 30px rgba(5,15,16,0.4);
   --section-y: clamp(44px, 6vw, 68px);
   --section-x: 24px;
   --head-gap: clamp(18px, 2.2vw, 28px);
@@ -52,7 +52,7 @@ body {
   pointer-events: none;
 }
 .blob-1 { width: 420px; height: 420px; background: var(--card); top: -120px; left: -120px; }
-.blob-2 { width: 500px; height: 500px; background: rgba(53,217,160,0.16); top: 30%; right: -180px; }
+.blob-2 { width: 500px; height: 500px; background: rgba(108,184,154,0.16); top: 30%; right: -180px; }
 .blob-3 { width: 380px; height: 380px; background: var(--card); bottom: -150px; left: 20%; }
 
 /* The hidden attribute is just display:none at the lowest priority, so any
@@ -87,7 +87,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   top: 0;
   z-index: 100;
   backdrop-filter: blur(10px);
-  background: rgba(1, 36, 37, 0.85);
+  background: rgba(12, 32, 33, 0.85);
   border-bottom: 1px solid var(--border);
 }
 .nav-inner {
@@ -165,7 +165,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 /* Guide and WhatsApp side by side, same size, with "aw / or" between them */
 .hero-actions { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; flex-wrap: wrap; }
 .hero-or { color: var(--text-dim); font-size: 0.95rem; }
-.hero-offer { margin: -10px 0 28px; padding: 12px 16px; border-radius: 14px; border: 1px solid rgba(96, 244, 185, .3); background: rgba(96, 244, 185, .06); font-size: 1.02rem; line-height: 1.55; max-width: 62ch; }
+.hero-offer { margin: -10px 0 28px; padding: 12px 16px; border-radius: 14px; border: 1px solid rgba(140, 207, 178, .3); background: rgba(140, 207, 178, .06); font-size: 1.02rem; line-height: 1.55; max-width: 62ch; }
 .hero-offer b { color: var(--text); }
 .hero-hint { color: var(--text-dim); font-size: 0.9rem; margin: 0 0 28px; }
 .hero-facts { display: flex; flex-wrap: wrap; gap: 10px; }
@@ -194,12 +194,12 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .btn-primary {
   background: var(--mint);
   color: var(--on-mint);
-  box-shadow: 0 8px 20px rgba(0, 20, 21, 0.3);
+  box-shadow: 0 8px 20px rgba(5, 15, 16, 0.3);
 }
 .btn-primary:hover { background: var(--mint-hover); }
 .btn-outline { background: transparent; color: var(--text); border: 2px solid rgba(250,248,244,0.25); }
 .btn-outline:hover { border-color: var(--accent); }
-.btn-whatsapp { background: var(--card); color: var(--text); box-shadow: 0 8px 20px rgba(0, 20, 21, 0.3); }
+.btn-whatsapp { background: var(--card); color: var(--text); box-shadow: 0 8px 20px rgba(5, 15, 16, 0.3); }
 
 /* Shared section layout */
 .section {
@@ -242,8 +242,8 @@ section[id] { scroll-margin-top: 80px; }
 .path-card:hover { transform: translateY(-6px); box-shadow: var(--shadow); }
 /* The first path is the lead offer, so it gets the tinted treatment */
 .path-card--fix {
-  background: linear-gradient(135deg, rgba(96,244,185,0.08), rgba(96,244,185,0.03)), var(--card);
-  border-color: rgba(96,244,185,0.3);
+  background: linear-gradient(135deg, rgba(140,207,178,0.08), rgba(140,207,178,0.03)), var(--card);
+  border-color: rgba(140,207,178,0.3);
 }
 .path-icon { font-size: 2.4rem; margin-bottom: 14px; }
 .path-card h3 { margin: 0 0 6px; font-size: 1.35rem; }
@@ -295,7 +295,7 @@ section[id] { scroll-margin-top: 80px; }
 
 /* About — a text card in company voice */
 .about-wrap {
-  background: linear-gradient(135deg, rgba(96,244,185,0.06), rgba(96,244,185,0.02)), var(--card);
+  background: linear-gradient(135deg, rgba(140,207,178,0.06), rgba(140,207,178,0.02)), var(--card);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: clamp(28px, 4vw, 44px);
@@ -306,7 +306,7 @@ section[id] { scroll-margin-top: 80px; }
 /* Talabiyye — our own product, in its green so it reads as a separate app */
 .product-wrap {
   display: flex; align-items: center; justify-content: space-between; gap: 28px; flex-wrap: wrap;
-  background: linear-gradient(135deg, rgba(53,217,160,0.12), rgba(53,217,160,0.03)), var(--card);
+  background: linear-gradient(135deg, rgba(108,184,154,0.12), rgba(108,184,154,0.03)), var(--card);
   border: 1px solid rgba(52,179,138,0.35);
   border-radius: var(--radius);
   padding: clamp(28px, 4vw, 44px);
@@ -383,7 +383,7 @@ section[id] { scroll-margin-top: 80px; }
   -webkit-appearance: none;
   cursor: pointer;
   padding-right: 42px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23b5ceca' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23aebdb9' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 18px center;
 }
@@ -408,8 +408,8 @@ section[id] { scroll-margin-top: 80px; }
   padding: 14px 18px;
   margin-bottom: 16px;
   border-radius: 16px;
-  border: 1px dashed rgba(96,244,185,0.3);
-  background: rgba(96,244,185,0.04);
+  border: 1px dashed rgba(140,207,178,0.3);
+  background: rgba(140,207,178,0.04);
 }
 .guide-banner p { margin: 0; font-weight: 500; }
 .guide-banner .btn { padding: 10px 20px; font-size: 0.9rem; }
@@ -425,7 +425,7 @@ section[id] { scroll-margin-top: 80px; }
   color: var(--text);
   box-shadow: 0 30px 80px rgba(0,0,0,0.6);
 }
-.wizard::backdrop { background: rgba(1, 36, 37, 0.78); backdrop-filter: blur(4px); }
+.wizard::backdrop { background: rgba(12, 32, 33, 0.78); backdrop-filter: blur(4px); }
 body:has(.wizard[open]) { overflow: hidden; }
 .wizard-inner {
   display: flex;
@@ -458,10 +458,10 @@ body:has(.wizard[open]) { overflow: hidden; }
   border: 1px solid rgba(255,255,255,0.08);
   transition: border-color 0.2s, transform 0.2s;
 }
-.wizard-tile:hover { border-color: rgba(96,244,185,0.45); transform: translateY(-2px); }
+.wizard-tile:hover { border-color: rgba(140,207,178,0.45); transform: translateY(-2px); }
 .wizard-tile[aria-pressed="true"] {
   border-color: var(--secondary);
-  background: linear-gradient(135deg, rgba(96,244,185,0.12), rgba(96,244,185,0.04)), var(--card);
+  background: linear-gradient(135deg, rgba(140,207,178,0.12), rgba(140,207,178,0.04)), var(--card);
 }
 .wizard-tile-icon { font-size: 1.7rem; margin-bottom: 2px; }
 .wizard-tile strong { font-size: 1rem; }
@@ -475,7 +475,7 @@ body:has(.wizard[open]) { overflow: hidden; }
   border: 1px solid rgba(255,255,255,0.12);
   transition: background 0.2s, border-color 0.2s;
 }
-.wizard-chip:hover { border-color: rgba(96,244,185,0.45); }
+.wizard-chip:hover { border-color: rgba(140,207,178,0.45); }
 .wizard-chip[aria-pressed="true"] { background: var(--mint); border-color: transparent; color: var(--on-mint); }
 .wizard-chip[aria-pressed="true"]::before { content: "✓ "; }
 .wizard-group-label { margin: 2px 0 -6px; font-weight: 600; font-size: 0.95rem; }
@@ -536,7 +536,7 @@ body:has(.wizard[open]) { overflow: hidden; }
 .legal h3 { font-size: 1.02rem; margin: 22px 0 6px; }
 .legal p, .legal li { color: var(--text-dim); line-height: 1.8; font-size: 0.98rem; }
 .legal ul { list-style: disc; padding-left: 22px; }
-.legal a { color: var(--mint); border-bottom: 1px solid rgba(96,244,185,0.4); }
+.legal a { color: var(--mint); border-bottom: 1px solid rgba(140,207,178,0.4); }
 .legal .updated { font-size: 0.85rem; font-style: italic; }
 .legal .back { display: inline-block; margin-bottom: 26px; color: var(--text-dim); border: 0; }
 .legal .back:hover { color: var(--text); }
